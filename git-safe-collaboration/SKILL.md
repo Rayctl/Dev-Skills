@@ -34,7 +34,7 @@ py -3 "<skill-directory>\scripts\git_safe_collaboration.py" inspect --repo "<rep
 ## Load Only The Matching Workflow
 
 - Development readiness, repeated-check policy, or safe fast-forward: read [development.md](references/development.md).
-- Creating a commit or transferring commits/cherry-picking: read [commits.md](references/commits.md).
+- Drafting commit messages, creating a commit, or transferring commits/cherry-picking: read [commits.md](references/commits.md).
 - Branch creation/switching, merge/integration, history reconstruction, or deletion: read [integration.md](references/integration.md); also load commits.md if commits will be created/replayed.
 - Existing merge/rebase/cherry-pick/revert conflicts or recovery: read [recovery.md](references/recovery.md). Do not run normal development/update gates as a prerequisite to resolving that same authorized operation.
 - Every actual push: read [push.md](references/push.md), then verify the exact existing destination.

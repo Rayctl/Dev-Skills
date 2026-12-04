@@ -1,12 +1,20 @@
 # Commits And Provenance
 
-Read only when a commit or commit transfer is requested/authorized. Coding, CR, passing checks, or an automatic safe update does not authorize an ordinary commit or push. Preserve repository hooks and required review/PR workflows.
+Read for drafting commit messages or authorized commit creation/transfer. Drafting a message, coding, CR, passing checks, or an automatic safe update does not authorize an ordinary commit or push. Preserve repository hooks and required review/PR workflows.
+
+For message-only drafting, use the supplied change facts/diff and return the draft. Do not initiate repository/remote checks or Git mutations just to write the message.
+
+## Concise Commit Messages
+
+- Follow explicit user/repository message rules first. Otherwise use an English Conventional Commit type and a short Chinese subject, e.g. `fix(order): 避免重复创建订单`. Default to one line stating the core change; include a scope only when useful.
+- Omit the body by default. Add a few short lines only for a non-obvious reason, material compatibility/risk, or a user/repository requirement. Preserve required task identifiers, breaking-change notices, trailers, and templates.
+- Keep file/method/field inventories, implementation steps, routine test commands/results, and task recaps in chat or the PR. Do not repeat the subject in the body or add boilerplate sections.
 
 ## New Task-Owned Commit
 
 1. Confirm repository, expected local branch and current HEAD with the local guard. Inspect staged, unstaged and untracked changes; identify the task-owned scope. Existing staged content is not automatically in scope.
 2. Review the final intended diff and run applicable task checks. Stage explicit paths or narrowly owned hunks; do not use a blanket git add when unrelated work exists. If changes overlap inseparably, ask rather than resetting the user's index/worktree.
-3. Follow explicit user/repository message rules first. Otherwise use Conventional Commits with an English type and Chinese subject, e.g. fix(git): 保留开发分支与集成目标. Add a body for non-obvious reasons, impact or validation limitations; avoid unsupported claims of testing.
+3. Draft the message using the rules above; never claim checks that were not run.
 4. Preserve source messages on cherry-pick/replay; do not translate original history merely for the new-commit language preference. A required repository merge-message template also takes precedence.
 5. After committing verify the actual parent(s), tree, author/committer, message, changed paths and remaining worktree. Report the SHA, target branch and excluded work. Commit success is not push authorization.
 
