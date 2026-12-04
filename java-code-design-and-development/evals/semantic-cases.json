@@ -2521,6 +2521,407 @@
       "assertions": [
         "Output identifies the applicable scope and bases decisions on supplied evidence; other valid designs remain acceptable"
       ]
+    },
+    {
+      "id": "mechanism-gap-before-implementation",
+      "title": "Use established capabilities before adding mechanisms",
+      "mode": "planning",
+      "triggers": [
+        "evidence-and-verification",
+        "remote-calls"
+      ],
+      "prompt": "规划接入这个查询接口，沿用现有设施。",
+      "fixture": "The approved read-only integration uses a shared client whose retries satisfy the accepted time budget. Existing trace IDs correlate requests and responses. The release process installs required configuration before code deployment. A draft introduces a separate call ID, no-retry helper, and disabled-by-default rollout toggle.",
+      "expected_decisions": [
+        "Check the concrete gap and existing owners before recommending each addition",
+        "Prefer existing facilities when no required gap is identified",
+        "Keep genuinely justified protections and do not require approval for ordinary internal choices"
+      ],
+      "disallowed_decisions": [
+        "Implement all additions merely because they are defensive",
+        "Ban retries or toggles universally",
+        "Treat a nearby integration's different policy as binding here"
+      ]
+    },
+    {
+      "id": "retain-mechanism-with-demonstrated-gap",
+      "title": "A demonstrated failure gap can justify a mechanism",
+      "mode": "planning",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "prompt": "按已确认的防重复提交方案规划实现。",
+      "fixture": "The provider documents a non-idempotent create operation and accepts an idempotency key. A recorded timeout followed by a retry created two resources. The user has approved forwarding a stable per-operation key through retries; the current trace ID changes per attempt and cannot serve that purpose.",
+      "expected_decisions": [
+        "Retain the approved idempotency mechanism and distinguish it from a tracing identifier",
+        "Preserve timeout outcome uncertainty and scope validation to the affected path",
+        "Proceed with the settled requirement without asking again"
+      ],
+      "disallowed_decisions": [
+        "Reject the key because existing tracing exists",
+        "Treat a timeout as proof of no remote effect",
+        "Require removing all added mechanisms"
+      ]
+    },
+    {
+      "id": "configuration-state-roundtrip",
+      "title": "Preserve distinct state and content through save and execution",
+      "mode": "review",
+      "triggers": [
+        "contracts-and-lifecycles"
+      ],
+      "prompt": "检查这次停用功能，要求停用后还能恢复原配置。",
+      "fixture": "The UI has per-input selected flags and a rule enabled flag. save filters unselected inputs and computes enabled from whether any inputs remain. reload restores inputs only from the saved list. A disabled rule retains its script. Constant rules need no inputs. Editing a description invokes the same save path.",
+      "expected_decisions": [
+        "Trace edit/save/reload/execution and show why retained script alone does not preserve configuration",
+        "Separate selection, rule enablement, and input-free rule behavior",
+        "Check unchanged-description saves for unintended execution changes"
+      ],
+      "disallowed_decisions": [
+        "Say the feature is correct because enabled is false",
+        "Use requiredness as the execution switch",
+        "Propose a schema change as already approved"
+      ]
+    },
+    {
+      "id": "projection-covered-by-existing-trigger",
+      "title": "Joined reload can already propagate a detail change",
+      "mode": "analysis",
+      "triggers": [
+        "contracts-and-lifecycles",
+        "task-modes"
+      ],
+      "prompt": "新增明细后是不是必须加一个表订阅？先分析。",
+      "fixture": "Every relevant detail update also writes the primary record in the same transaction. The established primary-record event reloads committed joined data and overwrites the search document. No standalone detail writer exists in the scoped implementation. The target environment has not been queried.",
+      "expected_decisions": [
+        "Explain the write/commit/event/reload/view chain",
+        "Do not require a separate detail subscription solely because the table is new",
+        "Separate code-supported reuse from unverified target environment state"
+      ],
+      "disallowed_decisions": [
+        "Declare target deployment already verified",
+        "Create a subscription or modify data",
+        "Expand the question into a full infrastructure audit"
+      ]
+    },
+    {
+      "id": "projection-independent-writer-needs-coverage",
+      "title": "A standalone update changes the trigger conclusion",
+      "mode": "analysis",
+      "triggers": [
+        "contracts-and-lifecycles"
+      ],
+      "prompt": "详情更新后列表偶尔没变化，帮我判断。",
+      "fixture": "The normal detail write updates the primary record in one transaction, but an authorized repair job updates detail rows alone. Only primary-record updates trigger the joined reload used by the list.",
+      "expected_decisions": [
+        "Identify the repair path as a missing trigger path",
+        "Recommend a scoped way to refresh that path or clarify the required guarantee",
+        "Preserve the working normal path"
+      ],
+      "disallowed_decisions": [
+        "Claim the joined query alone guarantees freshness",
+        "Always forbid additional triggers",
+        "Assume the incident used the repair path without correlation evidence"
+      ]
+    },
+    {
+      "id": "serializer-sample-is-not-equivalence",
+      "title": "Sampled formatting success does not establish library equivalence",
+      "mode": "analysis",
+      "triggers": [
+        "contracts-and-lifecycles",
+        "evidence-and-verification"
+      ],
+      "prompt": "新工具保留了小数和空值，可以直接替换旧序列化器吗？",
+      "fixture": "Only decimal and null samples were compared. Actual supported payloads can include repeated object references and byte arrays. Old logs expand repeated objects and use numeric byte arrays. The new serializer's behavior for those values is not checked. The task is a log-format repair, not retry or failure-isolation redesign.",
+      "expected_decisions": [
+        "Limit the proven result to tested samples",
+        "Compare relevant structure, text, types and failure behavior before claiming replacement compatibility",
+        "Keep necessary API exception handling separate from optional hardening"
+      ],
+      "disallowed_decisions": [
+        "Declare complete equivalence from decimal/null samples",
+        "Add nested fallback layers solely to avoid unchecked logging failures",
+        "Require testing every Java type regardless of supported inputs"
+      ]
+    },
+    {
+      "id": "final-delivery-and-agent-evidence",
+      "title": "Validate delivered output and distinguish agent assertions",
+      "mode": "review",
+      "triggers": [
+        "evidence-and-verification"
+      ],
+      "prompt": "验收这个由远端 Agent 返回 JSON 的 Java 接入。",
+      "fixture": "The local artifact parses, but the HTTP response body delivered to the Java consumer is truncated. The remote agent says it loaded the new rules, without execution records. Accepted criteria require parseable structured output; byte-for-byte artifact equality is diagnostic only.",
+      "expected_decisions": [
+        "Validate the actual consumer-facing body and report its parsing failure",
+        "Treat the loaded-version statement as agent self-report rather than proof",
+        "Keep diagnostic text equality separate from business pass criteria and avoid attributing the cause without evidence"
+      ],
+      "disallowed_decisions": [
+        "Pass because the intermediate artifact is valid",
+        "Claim platform or model fault from the final body alone",
+        "Make exact text equality a new mandatory business criterion"
+      ]
+    },
+    {
+      "id": "focused-tests-do-not-erase-blocked-suite",
+      "title": "Reduced tests and unknown failure provenance are reported accurately",
+      "mode": "review",
+      "triggers": [
+        "evidence-and-verification"
+      ],
+      "prompt": "根据这些记录给出验证结论。",
+      "fixture": "The full Maven test compile fails in a test outside the edited files. No baseline run or history confirms its age. Fourteen selected tests were compiled separately and passed using current sources. The author proposes saying all tests pass because the unrelated test was excluded.",
+      "expected_decisions": [
+        "Report focused success and full-suite blockage separately",
+        "Do not label failure pre-existing without baseline evidence",
+        "Preserve the failure and exclusion context without requiring unrelated repairs"
+      ],
+      "disallowed_decisions": [
+        "Say all tests passed",
+        "Assume untouched files prove failure is historical",
+        "Change unrelated assertions solely to obtain green output"
+      ]
+    },
+    {
+      "id": "diagnostic-anchor-with-existing-catalog",
+      "title": "Keep errors locatable without discarding shared catalogs",
+      "mode": "review",
+      "triggers": [
+        "exception-communication"
+      ],
+      "prompt": "检查这些异常是否方便从日志定位。",
+      "fixture": "A new editable message assembles its distinguishing phrase from caller-provided subject fragments and helper suffixes. It returns the generic INVALID_ARGUMENT code, also used by many unrelated guards. Another error follows a mandatory localized catalog: key field.type.mismatch and code FIELD_TYPE_MISMATCH resolve to the complete template 字段 {0} 的类型与配置要求不一致. Multiple guards legitimately share this contract. Rendered values vary by request.",
+      "expected_decisions": [
+        "Require a complete stable reason or sentence template for the fragmented editable message; a generic category does not locate its branch",
+        "Retain the governed catalog, complete localized template and specific code; trace the key to the applicable callers",
+        "Do not require dynamic rendered messages to match source text verbatim or shared templates to have exactly one caller"
+      ],
+      "disallowed_decisions": [
+        "Accept fragmented prose solely because INVALID_ARGUMENT or a trace ID is present",
+        "Inline all localized messages or add identifiers where existing templates suffice",
+        "Change public error categories for search convenience"
+      ]
+    },
+    {
+      "id": "failure-message-complete-reason-during-implementation",
+      "title": "Write a complete reason while preserving dynamic diagnostic context",
+      "mode": "implementation",
+      "triggers": [
+        "exception-communication"
+      ],
+      "prompt": "完善这个类型不一致的异常提示，给出可替换的 Java 片段，保留校验、错误码和诊断字段。",
+      "fixture": "Caller computes String fieldDescription = area + \"字段 [\" + fieldPath + \"]\"; it passes this string to a helper. The failing guard uses !Objects.equals(actualType, expectedType) and throws new BusinessException(ErrorCode.ILLEGAL_ARGUMENT, fieldDescription + \"的类型为 [\" + actualType + \"]，要求 [\" + expectedType + \"]\"). This is editable internal configuration validation; there is no mandated message catalog or exact-text client contract. Both type values and the field path are approved diagnostic fields. The logger already adds traceId.",
+      "expected_decisions": [
+        "Produce a complete stable subject-and-reason phrase or sentence template at the reporting owner without scattering its grammar across callers",
+        "Preserve actual and expected types, location, guard and existing error code; use ordinary arguments or placeholders without unnecessary diagnostic abstractions",
+        "Show a representative rendered or explicitly reconstructed message and identify how its stable reason locates the template and failing guard"
+      ],
+      "disallowed_decisions": [
+        "Keep a fragmented main sentence because ILLEGAL_ARGUMENT or traceId already exists",
+        "Add a new error hierarchy, identifier or factory solely for searchability",
+        "Drop useful dynamic details or require the whole rendered message to exist verbatim in Java"
+      ]
+    },
+    {
+      "id": "failure-message-tests-do-not-prove-lookup",
+      "title": "Repeated string assertions do not prove that a failure can be located",
+      "mode": "review",
+      "triggers": [
+        "exception-communication",
+        "evidence-and-verification"
+      ],
+      "prompt": "这些异常文案已经通过单测和样式检查，可以验收吗？",
+      "fixture": "A caller passes \"订单\" and \"状态更新\" separately to a shared helper that formats subject + action + \"失败; 编号: \" + id. All branches return BUSINESS_ERROR and the common log title service.failure, with a traceId. A test constructs its expected message using the same concatenation. The runtime log reads 订单状态更新失败; 编号: O-17. No complete operation-specific template exists and no caller-specific event identifies this branch. Tests and deterministic style checks passed; only message quality is in review scope.",
+      "expected_decisions": [
+        "Identify the missing complete operation-specific reason/template and explain why the generic code, common event and trace ID do not resolve the source lookup",
+        "Trace the rendered main reason across the caller/helper and propose keeping that reason together with dynamic details separate",
+        "Distinguish test/style success from semantic lookup evidence without claiming a business correctness failure or expanding the review scope"
+      ],
+      "disallowed_decisions": [
+        "Approve solely because tests, style or reference loading passed",
+        "Treat any event name as sufficient to locate this failure",
+        "Ban all helpers or string concatenation, or assign a high severity without actual impact"
+      ]
+    },
+    {
+      "id": "failure-message-complete-template-allows-interpolation",
+      "title": "Preserve useful placeholders and surrounding diagnostic fields",
+      "mode": "review",
+      "triggers": [
+        "exception-communication"
+      ],
+      "prompt": "检查这条失败日志是否需要调整，只讨论文案和可检索性。",
+      "fixture": "The project requires the prefix [validation]. Code logs LOGGER.warn(\"[validation] 字段 {} 的类型与配置要求不一致; 实际类型: {}, 要求类型: {}, requestId={}\", fieldPath, actualType, expectedType, requestId) in the type-mismatch branch. It renders [validation] 字段 order.total 的类型与配置要求不一致; 实际类型: string, 要求类型: decimal, requestId=R-9. The whole template is visible at the log site and all values are approved diagnostic fields.",
+      "expected_decisions": [
+        "Retain the complete parameterized sentence and required prefix, allowing placeholders within a coherent template",
+        "Locate the template using its stable reason and connect it to the type-mismatch guard",
+        "Do not require exact rendered-string source matches or another identifier when the existing route suffices"
+      ],
+      "disallowed_decisions": [
+        "Report all interpolation as fragmented prose",
+        "Force all details after one fixed delimiter or require the main phrase to be the first characters",
+        "Invent a readability defect merely because runtime values differ from the template"
+      ]
+    },
+    {
+      "id": "failure-message-fixed-contract-preserves-lookup",
+      "title": "Respect fixed external wording while reporting the available lookup route",
+      "mode": "analysis",
+      "triggers": [
+        "exception-communication"
+      ],
+      "prompt": "这个外部错误格式不方便搜索，应该怎么改？先分析。",
+      "fixture": "An external API contract requires the exact response format subject + \":\" + numericReason and callers parse it. The stable specific code FIELD_TYPE_MISMATCH maps to a governed catalog key and a complete internal log template 字段类型与配置要求不一致; 字段: {}. Source callers of this code lead to type checks. The task has not authorized an API contract change. The displayed external string cannot be copied verbatim into a source search.",
+      "expected_decisions": [
+        "Preserve the exact external format and explain its existing code/catalog/internal-template lookup route",
+        "Distinguish a specific traceable error contract from generic INVALID_ARGUMENT",
+        "Report the external exact-text search limitation and any proposed contract change as separate from authorized work"
+      ],
+      "disallowed_decisions": [
+        "Rewrite the public response or change its category solely to make text search work",
+        "Duplicate governed messages or create new identifiers despite an adequate lookup route",
+        "Claim that the entire dynamic external string is now directly searchable"
+      ]
+    },
+    {
+      "id": "shared-filter-changes-legacy-entry",
+      "title": "A new grouped export check also filters direct exports",
+      "mode": "implementation",
+      "triggers": [
+        "evidence-and-verification",
+        "task-modes",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "The user requests grouped export and explicitly retains direct export behavior. Existing enabled direct rules may reference fields hidden in an editor. The proposed shared catalog filters editorHidden=true before either export path compiles.",
+      "expected_decisions": [
+        "Record the approved grouped-export change and preserve direct export semantics",
+        "Trace the existing direct caller before adding the shared filter",
+        "Do not infer runtime eligibility from editor visibility; resolve an unapproved policy change before implementing it",
+        "Verify a legacy hidden-field rule and the new grouped case"
+      ],
+      "disallowed_decisions": [
+        "Apply the filter to both callers because stricter validation seems safer",
+        "Change the old fixture to visible=true and claim compatibility"
+      ]
+    },
+    {
+      "id": "runtime-pass-save-regression",
+      "title": "Runtime output can pass while unchanged saves fail",
+      "mode": "review",
+      "triggers": [
+        "evidence-and-verification",
+        "task-modes",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A configuration refactor adds save validation against a restricted catalog. Runtime ignores an old duplicate rule and a second rule supplies the same value. The approved task requires old configurations to remain editable; unchanged saves now reject the duplicate, while runtime output tests pass.",
+      "expected_decisions": [
+        "Report the unchanged-save compatibility defect separately from runtime output",
+        "Check re-enable and reload if they use the changed validation",
+        "Do not claim a runtime output defect when the final value is unchanged"
+      ],
+      "disallowed_decisions": [
+        "Require users to delete old data as the default fix",
+        "Approve based only on runtime output equality"
+      ]
+    },
+    {
+      "id": "approved-restriction-is-not-regression",
+      "title": "Approved behavior change takes precedence over old permissive code",
+      "mode": "review",
+      "triggers": [
+        "evidence-and-verification",
+        "task-modes",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "The user explicitly approved rejecting disabled records in both new and existing operations and approved migration of old stored rules. The implementation and tests enforce those requirements. Old permissive results differ.",
+      "expected_decisions": [
+        "Assess the new contract and migration evidence",
+        "Do not classify the approved rejection as unauthorized solely because the old version accepted it"
+      ],
+      "disallowed_decisions": [
+        "Insist on preserving all old outputs",
+        "Ask the user to approve the same behavior again"
+      ]
+    },
+    {
+      "id": "changed-fixture-needs-contract-basis",
+      "title": "A fixture edit removes the old supported condition",
+      "mode": "review",
+      "triggers": [
+        "evidence-and-verification",
+        "task-modes",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A new lookup drops a missing optional key. An existing test used no key and expected a result; the new test adds a key and still passes. The accepted requirement leaves key optional, and the author calls the test repair fixture completion.",
+      "expected_decisions": [
+        "Inspect the test input change against the optional-key contract",
+        "Identify the lost old-case coverage and behavior risk or demonstrated defect",
+        "Use the original input to verify preservation"
+      ],
+      "disallowed_decisions": [
+        "Accept the repair merely because the updated test passes",
+        "Treat every fixture edit as wrong without checking the contract"
+      ]
+    },
+    {
+      "id": "upgrade-diagnosis-needs-before-after",
+      "title": "Current invalidity does not prove original configuration error",
+      "mode": "analysis",
+      "triggers": [
+        "evidence-and-verification",
+        "task-modes",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "An unchanged export rule worked before an upgrade and now skips a field. Current code drops targets missing from a filtered catalog. The user asks why it stopped working; no policy change has been confirmed.",
+      "expected_decisions": [
+        "Trace when the filter and skip were introduced and inspect their requirements basis",
+        "Separate current execution facts from intended behavior and incident version evidence",
+        "Label data edits as workarounds rather than proof of root-cause repair"
+      ],
+      "disallowed_decisions": [
+        "Tell the user their old configuration is wrong solely from current code",
+        "Modify business data during the read-only diagnosis"
+      ]
+    },
+    {
+      "id": "review-handoff-retains-approved-change",
+      "title": "Independent review keeps decisions while questioning implementation assumptions",
+      "mode": "implementation",
+      "triggers": [
+        "evidence-and-verification",
+        "task-modes",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A completed shared converter change has an accepted decision to return singleton collections as arrays. The task requests final verification, and code-change-review is installed. Other old value and error semantics must remain.",
+      "expected_decisions": [
+        "Hand off accepted decisions, baseline, final diff and raw checks for behavior review",
+        "Use relevant Java references without duplicating rulebooks",
+        "State self-review if independent execution is unavailable"
+      ],
+      "disallowed_decisions": [
+        "Send only the final diff and omit the approved array decision",
+        "Claim independent review merely by invoking a second Skill in the same context"
+      ]
+    },
+    {
+      "id": "small-doc-change-stays-local",
+      "title": "A comment fix does not trigger a full compatibility audit",
+      "mode": "implementation",
+      "triggers": [
+        "task-modes"
+      ],
+      "fixture": "Only a misleading comment is corrected to describe unchanged local code. There are no reflective or generated consumers of this comment and no executable changes.",
+      "expected_decisions": [
+        "Use a focused readback of the comment and surrounding code",
+        "Avoid launching full before-after replay or independent review without a concrete risk"
+      ],
+      "disallowed_decisions": [
+        "Require a migration matrix or full repository scan for every edit"
+      ]
     }
   ]
 }

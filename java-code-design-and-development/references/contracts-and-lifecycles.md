@@ -35,6 +35,12 @@ Distinguish an omitted result, a null list element, a retained object with null 
 
 For sorting, selecting, summing, or comparing values, verify common units, currency, time basis, precision, and grouping where relevant. Example logs with one unit are not proof of a universal guarantee. Reuse confirmed conversion or validation; do not invent a default currency, exchange rate, conversion, or rejection policy. Check that the selected value and its supporting details belong to the same result and that mutable copies do not corrupt other entries.
 
+## Check The Complete Operation
+
+For changed editable configuration or state, walk a concrete case through edit, save, reload, and execution to the consumer-visible result. Identify the subject and level of each state: selection, requiredness, rule enablement, and whole-configuration availability need not control the same thing. Trace filtering, defaults, and derived flags rather than inferring meaning from similar names. Check relevant disable/re-enable and unchanged-content saves: preserving a script but dropping its inputs is not configuration preservation, and editing a description must not silently change execution unless that behavior is authorized. Include parent/child or historical combinations only when they affect this change.
+
+For an asynchronous projection or downstream view, trace the actual write, transaction visibility, triggering event, reload, and final update. An existing aggregate event may already carry a related-table change through a joined reload; a handler for the related table does not prove that a separate subscription is necessary or deployed. Conversely, a standalone write may require another trigger. Inspect the relevant writers and consumer path before recommending infrastructure. Distinguish code support, an established operating prerequisite, and an unverified environment fact; do not add deployment tasks from table names alone or claim end-to-end success from query code alone.
+
 ## Preserve Representation And Version Meaning
 
 Identify whether a field comes from a saved snapshot, live configuration, or a derived value. Combining versions may be intentional, but requires an explicit compatible meaning; do not silently present historical fields and current properties as one consistent snapshot. First check whether the existing data owner already supplies the required information instead of reconstructing its model elsewhere.
@@ -42,6 +48,8 @@ Identify whether a field comes from a saved snapshot, live configuration, or a d
 Validate, sign, compare, or snapshot the representation the operation actually consumes. An intermediate object may differ from the final serialized request after defaults, type conversion, escaping, or encoding. Do not independently rebuild the same transformation in a script or helper to approximate unavailable final data. Reuse the correct existing stage or surface a necessary design choice.
 
 When persistence or transport representation changes, check paired write/read paths, legacy interpretation, nested structures, key collisions, types, and caller-visible output. Claim reversibility only for supported inputs; retain format identity when needed to avoid decoding old values as a new format. Do not silently change public JSON shape to satisfy storage constraints or migrate unrelated historical data without authorization.
+
+Before recommending a serializer, converter, or client as an equivalent replacement, distinguish business-value equivalence, type/structure, text representation, and failure/side-effect behavior. Compare the dimensions used by actual consumers and supported inputs, using focused differential examples where useful: numeric precision, nulls, repeated references, binary data, and exception behavior are possible dimensions, not a mandatory universal matrix. State the limits of sampled evidence. A numeric-format fix does not prove whole-library equivalence; necessary checked-exception handling does not authorize unrelated fallback or retry changes. A logged representation may differ from both the in-memory value and the original wire text.
 
 ## Move Behavior With Its Boundaries
 
@@ -86,7 +94,7 @@ For remote timeouts and repeated attempts, apply [remote-calls.md](remote-calls.
 
 ## Validation Ownership
 
-Separate purposes before reusing a predicate: structural validity, fields required by the current consumer, permission to execute, eligibility for reuse or caching, business success, and committed state have different contracts. A globally optional field can still be required by a particular operation; a later business failure does not by itself prove earlier data is invalid. Share checks only when their subject, time, absence semantics, and failure consequence agree. Preserve an explicitly approved policy that deliberately links these decisions rather than replacing it with a generic default.
+Separate purposes before reusing a predicate: structural validity, fields required by the current consumer, permission to execute, eligibility for reuse or caching, business success, and committed state have different contracts. A globally optional field can still be required by a particular operation; a later business failure does not by itself prove earlier data is invalid. Share checks only when their subject, time, absence semantics, and failure consequence agree. Before applying a new feature's check in a shared path, inspect an existing caller that should retain its contract; being hidden in an editor, disabled as a rule, and invalid for runtime use are not interchangeable states. Verify both rejection and omission paths rather than assuming stricter validation is universally correct. Preserve an explicitly approved policy that deliberately links these decisions rather than replacing it with a generic default.
 
 Locate one authoritative owner for each rule:
 

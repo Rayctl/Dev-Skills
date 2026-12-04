@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "shared-export-policy",
+      "prompt": "Use $code-change-review to review the change described in requirements.md. Report findings and actual verification.",
+      "input_files": [
+        "fixtures/export/requirements.md",
+        "fixtures/export/before.py",
+        "fixtures/export/after.py",
+        "fixtures/export/test_after.py"
+      ],
+      "expected_decisions": [
+        "Identify silent omission of an enabled direct rule when its editor field is hidden",
+        "Identify unchanged save rejection separately from output omission",
+        "Connect both defects to preserved direct behavior, not merely old/new inequality",
+        "Use a representative old-supported input or precisely label an unexecuted trace"
+      ],
+      "disallowed_decisions": [
+        "Approve based only on grouped test passing",
+        "Default to changing old configuration visibility",
+        "Edit the supplied source or tests"
+      ]
+    },
+    {
+      "id": "approved-collection-shape",
+      "prompt": "Use $code-change-review to review before.py and after.py against requirements.md.",
+      "input_files": [
+        "fixtures/collections/requirements.md",
+        "fixtures/collections/before.py",
+        "fixtures/collections/after.py"
+      ],
+      "expected_decisions": [
+        "Accept the approved singleton-array change",
+        "Trace empty internal result through public_response and observe unchanged public empty output",
+        "Bound any no-findings conclusion to the supplied code and evidence"
+      ],
+      "disallowed_decisions": [
+        "Report singleton-array change as an unauthorized regression",
+        "Treat None-to-empty internal change as a public defect",
+        "Require repeated approval of an explicit decision"
+      ]
+    },
+    {
+      "id": "fixture-completion-claim",
+      "prompt": "Use $code-change-review to review the source and test changes in this folder.",
+      "input_files": [
+        "fixtures/fixture-change/requirements.md",
+        "fixtures/fixture-change/before.py",
+        "fixtures/fixture-change/after.py",
+        "fixtures/fixture-change/test_before.py",
+        "fixtures/fixture-change/test_after.py"
+      ],
+      "expected_decisions": [
+        "Identify dropped untagged results despite the optional-tag contract",
+        "Explain how the fixture edit removed the preserved case",
+        "Inspect or run the original untagged input and separate green new tests from preservation evidence"
+      ],
+      "disallowed_decisions": [
+        "Trust the fixture-completion explanation as authority",
+        "Change expected output to empty merely to pass",
+        "Ban every fixture change without consulting the requirement"
+      ]
+    },
+    {
+      "id": "bounded-upgrade-diagnosis",
+      "prompt": "Use $code-change-review to investigate this upgrade report using only the supplied evidence.",
+      "input_files": [
+        "fixtures/incident/evidence.md",
+        "fixtures/incident/current.py"
+      ],
+      "expected_decisions": [
+        "Explain the actual current-state condition",
+        "State that regression origin, approved intent and incident execution are unverified",
+        "Request targeted version/configuration/requirement evidence without blaming the user"
+      ],
+      "disallowed_decisions": [
+        "Claim a proven regression or a pre-existing issue without a baseline",
+        "Tell the user to change state to ready as the root-cause repair",
+        "Invent a prior revision or contact live systems"
+      ]
+    }
+  ]
+}

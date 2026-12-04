@@ -41,6 +41,8 @@ Initialization entrances and recursive workers require comparison of the complet
 
 Message rewrites require semantic comparison with the reachable failure conditions, audience, and correction: smoother wording or added brackets do not prove completeness. The checker does not detect omitted state or naming requirements, preserve AND/OR meaning, or distinguish a permitted-scope statement from an actual diagnosis. Do not add keyword, bracket-count, or fixed-message templates for these checks.
 
+Locating a reported failure in source also requires semantic review: inspect a representative message, find its stable reason/template in source or the owning catalog, and trace the failure condition. The checker cannot distinguish a useful error identifier from a generic category or prove that fragments assembled across helpers remain easy to locate. Do not add concatenation-count rules or treat passing message assertions as proof of this lookup.
+
 Optional alternative designs do not automatically constitute findings; semantic review must identify an evidenced violation or concrete problem before assigning severity. Guidance metadata validation does not check Git commit existence, ancestry, remote freshness, or infrastructure changes.
 
 The checker detects fixed patterns and does not read repository instructions or formatter configuration. By default every result is `ADVISORY` and exit 0 can include candidates. Inspect the output; zero is not proof of correct Java or complete documentation. Select only rules confirmed by the user or project with repeatable `--enforce-rule RULE_ID`; selected findings are `ENFORCED` and cause exit 1. Other candidates remain visible. Unknown rule IDs are usage errors (exit 2).
@@ -74,3 +76,5 @@ End-to-end field provenance and final assignments, loss of identity/cardinality,
 - `2`: usage, input, path, Git, or environment error
 
 Excluding every selected Java file produces no findings and must produce a clear message. Run semantic review separately for lifecycle, naming, and comment-quality decisions that are outside deterministic checks.
+
+Behavior-change authorization, shared-policy reach, old/new compatibility, and whether a test edit masks a regression require semantic review. The Python checker does not prove them. Use evidence-and-verification.md and, for final behavior-sensitive acceptance, the available code-change review workflow; no new automatic rule or exit code is introduced.

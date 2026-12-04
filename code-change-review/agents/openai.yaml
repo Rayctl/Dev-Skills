@@ -1,0 +1,7 @@
+interface:
+  display_name: "代码变更审查"
+  short_description: "Review behavior changes and compatibility against requirements"
+  default_prompt: "Use $code-change-review to compare these completed changes with accepted requirements and previous behavior."
+
+policy:
+  allow_implicit_invocation: true

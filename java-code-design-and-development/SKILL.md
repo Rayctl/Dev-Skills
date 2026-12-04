@@ -40,9 +40,9 @@ Infer the mode from the request. Read task-modes.md for planning/analysis, uncle
 
 Before Java edits, inspect context and load all matching references. Simple edits need precheck/final checks; multi-stage, I/O, state, error, diagnostic, transaction, async, retry, or lifecycle changes need stage checkpoints under evidence-and-verification.md. Recompute scope/routes as concerns appear; refresh affected conclusions, preserving accepted intent.
 
-After the last Java-changing tool, reread changed methods/final diff, check applicable rules, run the checker and appropriate tests, and report limits. Without edits, run focused checks only when useful; current-code tests do not validate unwritten plans.
+Before behavior-sensitive edits, separate approved changes from behavior to preserve. Check new shared conditions against unaffected callers; see evidence-and-verification.md. After the last mutating tool, reread methods/diff, run the checker and relevant tests, and report differences and gaps. For behavior-sensitive acceptance, use available `$code-change-review` or its project equivalent under task-modes.md; simple edits stay local. Read-only checks stay focused.
 
-Structure advice creates no findings. For real variation in planning/implementation or requested analysis, explain material new interfaces/classes or flow reorganization; obtain a choice unless selected already. Reuse established extensions; pure review skips this advisory.
+Structure advice creates no findings. Explain material new structures for real variation; obtain a choice unless already selected. Reuse existing extensions; pure review skips this advisory.
 
 ## Git Baseline And Project Hints
 
@@ -52,11 +52,11 @@ In confirmed worktrees, read project-guidance.md for relevant facility/style hin
 
 ## Reference Routing
 
-Read complete relevant sections before decisions/edits; previews are not coverage. References own details; entry/README provide navigation. Skip unrelated concerns:
+Read complete relevant sections before decisions/edits. References own details; skip unrelated concerns:
 
 - [task-modes.md](references/task-modes.md): task boundaries and lifecycle handoffs as above
 - [evidence-and-verification.md](references/evidence-and-verification.md): existing behavior, related fields, new restrictions/defaults, diagnostics, quality evidence, acceptance, or file-rewriting tools
-- [contracts-and-lifecycles.md](references/contracts-and-lifecycles.md): multi-stage contracts/results, transactions, cross-store/async work, retries, caches, compensation, locks, or resources
+- [contracts-and-lifecycles.md](references/contracts-and-lifecycles.md): state/representation changes, multi-stage contracts/results, transactions, cross-store/async work, retries, caches, compensation, locks, or resources
 - [method-design.md](references/method-design.md): helpers, compact fields/constants, wrappers, diagnostic scaffolding, callbacks, deferred work, parameters, types, placement, or granularity
 - [naming.md](references/naming.md): vague/unfamiliar words, state/collection names, enum lookups, renames, or unclear responsibility
 - [control-flow.md](references/control-flow.md): ternaries, branches, repeated decisions, structural literals, loops, braces, or long expressions

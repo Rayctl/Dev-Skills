@@ -27,6 +27,8 @@ Use a concrete acceptance example when it resolves ambiguity, not a checklist de
 
 Delivery assessment identifies code-related prerequisites and risks; it never proves deployment readiness from unit tests alone or authorizes a migration, rollout, rollback, or production access. Report unresolved compatibility or data-conversion decisions when material. Actual release checks and approvals belong to the project's delivery workflow. In an ordinary code task, surface relevant conditions without expanding into release execution.
 
+Recommend delivery changes from the accepted scope and verified dependency chain. Distinguish a new prerequisite from one already supplied by the normal deployment flow; list unresolved environment checks only where they affect this change. Fit scripts or commands to the established execution interface instead of building a general executor by default. When an accepted design changes, reconcile affected code, tests, handoff notes, and delivery instructions so an obsolete subscription or configuration requirement is not left behind. Scope changes still require their existing authorization.
+
 PRD collaboration supplies accepted business decisions; Java quality checks their implementation and verification. Git collaboration governs repository operations. Reuse established decisions and handoffs rather than re-asking questions or rerunning workflows; missing optional Skills do not prevent ordinary scoped code analysis.
 
 Read [evidence-and-verification.md](evidence-and-verification.md#quality-requirements-and-acceptance-evidence) for acceptance, workload, or security concerns. Detailed ownership, naming, documentation, failure, and lifecycle rules retain their existing reference owners.
@@ -56,6 +58,10 @@ Explain why leaving the code unchanged is reasonable when no concrete benefit is
 ## Implementation And Review
 
 Implementation retains the precheck, complexity-based stage checkpoints, documentation rules, final-method/diff readback, deterministic checker, and appropriate tests. Before crossing from a read-only task into editing, confirm that the user requested or already authorized that work; no extra approval is needed when implementation is already part of the request. Reassess only conclusions invalidated by new evidence.
+
+For acceptance of completed changes to shared behavior, input/output contracts, editable configuration, or failure policy, use available `$code-change-review` or an equivalent project review to independently compare the final scope with approved changes and preserved behavior. Supply the original decisions, comparison base, actual final snapshot, and verification artifacts. Do not replace project approval workflows or duplicate a completed equivalent review. A fresh read-only context is preferable when available and authorized; otherwise label self-review and its limits. Missing optional Skills do not block scoped review; apply the same behavior comparison from evidence-and-verification.md. Simple rename/comment edits stay local unless they affect behavior.
+
+When already inside a code-change or equivalent project review, apply this Skill's relevant Java details within that review; do not restart the handoff or create a second reviewer loop.
 
 Review examines the selected final code or diff without editing. Findings require evidence and actual impact under the Skill's severity rules. Existing correctness, ownership, naming, documentation, method-design, and lifecycle rules still apply; do not launch an unsolicited design-pattern proposal or grade valid alternatives as defects.
 

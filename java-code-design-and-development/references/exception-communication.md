@@ -66,6 +66,28 @@ After rewriting, compare each relevant condition with the final message and actu
 
 Grade omissions by impact: a lost condition or misleading diagnosis that causes incorrect configuration or recovery follows the existing `P2` alignment rule; merely dense but accurate wording is `P3`. Another equally clear phrasing is not a finding. These are semantic checks, not keyword, bracket-count, length, or fixed-format rules.
 
+## Keep Failure Reasons Searchable
+
+For new or changed error messages and failure logs, keep a complete, stable phrase describing the failed subject and reason, or a complete parameterized sentence template, at the reporting site or in the owning message catalog. A reader starting from the reported error should be able to find that template and follow its uses to the relevant failure condition. Do not scatter the distinguishing sentence across caller-supplied prefixes, operation-name fragments, and helper suffixes merely to reuse prose. A message can be understandable when rendered yet unnecessarily hard to locate in source.
+
+Keep paths, identifiers, actual/expected values, and other dynamic details in placeholders or accompanying fields without breaking up the main reason. Concatenation, format strings, required context prefixes, and shared diagnostic helpers are allowed when they preserve that complete phrase or template. There is no required punctuation, field order, or ban on `+`; the entire rendered message, including runtime values, need not exist verbatim in source.
+
+Generic categories such as `ILLEGAL_ARGUMENT`, a common event title, or a trace/request ID do not identify a particular failure condition. They cannot justify fragmenting an otherwise editable message. A specific error code or event name can help locate a governed error contract, but preserve the complete message template it owns. Follow required localization, shared catalogs, and externally fixed response formats; trace their keys/templates to the reporting branch rather than duplicating messages, inventing identifiers, or changing a public contract for search convenience. If an external format cannot be changed, report the lookup route and any remaining limitation.
+
+```java
+// The subject and reason are spread across callers and helper fragments
+String prefix = area + "字段 [" + fieldPath + "]";
+throw new BusinessException(ErrorCode.ILLEGAL_ARGUMENT,
+        prefix + "的类型为 [" + actualType + "]，要求 [" + expectedType + "]");
+
+// The reason stays intact; runtime details explain this occurrence
+throw new BusinessException(ErrorCode.ILLEGAL_ARGUMENT,
+        "字段类型与配置要求不一致; 区域: " + area + ", 字段: " + fieldPath
+                + ", 实际类型: " + actualType + ", 要求类型: " + expectedType);
+```
+
+Before completing a message change, inspect a representative rendered error or explicitly reconstructed example. Take its stable main reason, locate the phrase or parameterized template in the affected source/catalog, and trace the caller to the corresponding guard or failure branch. Check the actual scope of a claimed code/event lookup instead of accepting any identifier as sufficient. Preserve valid shared contracts even when several callers use the same template. An assertion that repeats the implementation's concatenation, a passing style checker, or merely reading this rule does not establish this lookup. Assess search difficulty by its diagnostic impact under the existing severity rules, not as an automatic correctness failure.
+
 ## Message Visibility At The Failure Site
 
 Compare a fixed message at its throw site with a constant or error factory. Direct wording can make the guard, category, cause, and recovery easy to verify; a shared catalog or factory can keep one error contract consistent across callers. Choose by both reading and maintenance cost under [method-design.md](method-design.md).
@@ -102,6 +124,8 @@ throw new BusinessException(
 ## Internal Diagnostics
 
 At the layer that owns failure reporting, record the failed operation or stage, the affected subject, safe business identifiers, relevant state, and the original exception. Include only values needed to distinguish and investigate the incident.
+
+Apply [Keep Failure Reasons Searchable](#keep-failure-reasons-searchable) to failure logs as well as caller-visible errors. Correlation identifies the operation; a complete reason/template and its reporting path locate the failure condition.
 
 Preserve the original `cause` when converting an internal exception and the project exception type supports it. If the public exception contract cannot retain the cause, log it once at the diagnostic owner before conversion. Avoid catch-log-rethrow at every layer because duplicated logs obscure ownership and incident counts.
 

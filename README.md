@@ -1,6 +1,6 @@
 # Java-Dev-Skills
 
-面向 Java 后端开发的三个 Codex Skills，分别帮助理解业务需求、设计与实现代码、安全协作 Git。可以按任务独立使用，也可以配合使用。
+面向 Java 后端开发的四个 Codex Skills，分别帮助理解业务需求、设计与实现代码、审查实际行为变化、安全协作 Git。可以按任务独立使用，也可以配合使用。
 
 ## 该用哪个 Skill
 
@@ -8,9 +8,10 @@
 | --- | --- | --- |
 | 理解 PRD、梳理业务、确认关键决定 | `$prd-business-understanding` | 区分需求、现状、方案和未决事项，解释改动与业务的关系 |
 | 分析、规划、实现或审查具体 Java 代码 | `$java-code-design-and-development` | 检查依据、行为、可维护性、注释、排障和验证 |
+| 验收最终改动、检查兼容性或排查升级回归 | `$code-change-review` | 对照需求和修改前行为，检查实际差异与验证证据 |
 | 开始 Git 仓库开发，或进行提交、集成和推送 | `$git-safe-collaboration` | 确认开发目标与基线，保护已有修改和提交来源，核验操作目标 |
 
-详细说明：[PRD 业务理解与协作](prd-business-understanding/README.md) · [Java 代码设计与开发](java-code-design-and-development/README.md) · [Git 安全协作](git-safe-collaboration/README.md)
+详细说明：[PRD 业务理解与协作](prd-business-understanding/README.md) · [Java 代码设计与开发](java-code-design-and-development/README.md) · [代码变更审查](code-change-review/README.md) · [Git 安全协作](git-safe-collaboration/README.md)
 
 ## Java Skill 的六类能力
 
@@ -34,10 +35,12 @@ Java Skill 的阶段流程、例子与完整规则索引见 [使用说明](java-
 1. **PRD 驱动的任务**先明确业务协作方式，复用已确认的需求和决定；非 PRD 任务无需经过这一步。
 2. **进入 Git 仓库的实质代码规划或修改前**，由 Git Skill 确认开发目标与基线，再应用语言规则。普通解释和固定提交的只读分析使用相应边界，不机械启动开发检查。
 3. **Java 规划与实现中**，先理解上下文和验收依据，复杂流程按阶段检查，简单任务保持局部。分析和审查默认只读，不自动变成重构。
-4. **交付前**核对相关测试与代码变更带来的配置、数据迁移或兼容条件。实际发布、审批及生产操作属于项目交付流程，Skill 检查通过不授予这些权限。
+4. **交付前**对共用逻辑、契约、配置状态或失败处理等行为敏感的改动，用代码变更审查 Skill 或项目等价流程核对需求、基线和最终代码；检查新旧行为及必要的配置、迁移和兼容条件。简单修改保持局部。正式审批、提交和发布继续遵循项目流程。
 5. **收到运行反馈时**区分现象与已证实原因，限定修复范围，补充有价值的回归验证。
 
 这些是协作关系，不要求所有任务走完五步。Git 的开发分支、比较目标、集成目标与推送目标分别核实；检查通过不自动授权提交、推送或历史改写，具体行为以 [Git Skill](git-safe-collaboration/SKILL.md) 为准。
+
+方案先核实现有能力缺口，再决定是否增加开关、订阅或包装。配置与数据改动用具体案例追到保存、回读及最终消费；需求交接保留本期范围、已批准预留和未接通环节。验证区分实际版本与环境、最终结果与中间产物、业务验收与诊断指标。Java 与 PRD Skill 保留各自规则，代码变更审查负责最终核对，详细规则按需读取。
 
 ## 安装与调用
 
@@ -57,6 +60,7 @@ Copy-Item -Recurse -Force ".\java-code-design-and-development" "$env:USERPROFILE
 ```text
 使用 $prd-business-understanding 和我一起梳理这份 PRD
 使用 $java-code-design-and-development 分析这个方法，先不要修改
+使用 $code-change-review 验收本次改动，检查是否影响应当保留的旧行为
 使用 $git-safe-collaboration 核对这次推送的目标和提交
 ```
 
