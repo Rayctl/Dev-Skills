@@ -329,26 +329,33 @@ class InstallationVerificationTests(unittest.TestCase):
         self.assertEqual("source_missing_skill_entrypoint", result["reason"])
 
     def test_directory_enumeration_failure_is_error_not_match(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            source = self.create_skill(Path(temporary) / "source", {})
-            target = self.create_skill(
-                Path(temporary) / "target", {"references/unseen.md": "extra\n"}
-            )
-            code, result = self.run_main(source, target)
-            self.assertEqual(1, code)
-            self.assertEqual(["references/unseen.md"], result["extra"])
-            original_scandir = os.scandir
-
-            def inaccessible_scandir(path):
-                if Path(path) == target / "references":
-                    raise PermissionError("fixture enumeration denied")
-                return original_scandir(path)
-
-            with patch.object(self.verifier.os, "scandir", side_effect=inaccessible_scandir):
+        for aliased_path in (False, True):
+            with self.subTest(aliased_path=aliased_path), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                if aliased_path:
+                    (root / "alias").mkdir()
+                    root = root / "alias" / ".."
+                source = self.create_skill(root / "source", {})
+                target = self.create_skill(
+                    root / "target", {"references/unseen.md": "extra\n"}
+                )
                 code, result = self.run_main(source, target)
+                self.assertEqual(1, code)
+                self.assertEqual(["references/unseen.md"], result["extra"])
+                original_scandir = os.scandir
+                # The verifier resolves roots, including Windows short-name paths.
+                denied_directory = (target / "references").resolve()
 
-        self.assertEqual(2, code)
-        self.assertEqual({"status": "ERROR", "reason": "unreadable_directory"}, result)
+                def inaccessible_scandir(path):
+                    if Path(path).resolve() == denied_directory:
+                        raise PermissionError("fixture enumeration denied")
+                    return original_scandir(path)
+
+                with patch.object(self.verifier.os, "scandir", side_effect=inaccessible_scandir):
+                    code, result = self.run_main(source, target)
+
+                self.assertEqual(2, code)
+                self.assertEqual({"status": "ERROR", "reason": "unreadable_directory"}, result)
 
 
 if __name__ == "__main__":
