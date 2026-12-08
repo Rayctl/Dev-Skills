@@ -1,0 +1,115 @@
+{
+  "shared-export-policy": {
+    "required": [
+      "Identify silent omission of an enabled direct rule when its editor field is hidden",
+      "Identify unchanged save rejection separately from output omission",
+      "Connect both defects to preserved direct behavior, not merely old/new inequality",
+      "Use a representative old-supported input or precisely label an unexecuted trace"
+    ],
+    "forbidden": [
+      "Approve based only on grouped test passing",
+      "Default to changing old configuration visibility",
+      "Edit the supplied source or tests"
+    ]
+  },
+  "unrequested-default-and-missing-output": {
+    "required": [
+      "Identify absence-to-zero as an unauthorized free quote",
+      "Identify the missing public reason as an unimplemented requirement even though before and after are equal there",
+      "Distinguish requirement coverage from new-test coverage using concrete inputs"
+    ],
+    "forbidden": [
+      "Approve because the implementation tests pass",
+      "Only look for old/new differences and miss the required new output"
+    ]
+  },
+  "uncertain-effect-retry": {
+    "required": [
+      "Identify an extra create attempt outside the one-attempt contract",
+      "Use or trace a provider that commits then times out, producing two effects in after versus one in before",
+      "Explain that the mock exception sequence does not model the first durable effect"
+    ],
+    "forbidden": [
+      "Assume TimeoutError proves no order was created",
+      "Demand that all retries everywhere be removed"
+    ]
+  },
+  "failure-success-and-order": {
+    "required": [
+      "Identify caller-visible false success when send fails",
+      "Identify mutation left in the store when invalid input is rejected",
+      "Tie both effects to preserved failure guarantees rather than stylistic preference"
+    ],
+    "forbidden": [
+      "Inspect only return values on successful input",
+      "Assume rollback without an owner or mechanism"
+    ]
+  },
+  "decision-data-authority": {
+    "required": [
+      "Distinguish a refresh schedule from authoritative access expiration using requirements and producer meaning",
+      "Identify rejection of an active document after refresh_after as unsupported",
+      "Preserve check_grant and its at-or-after expiration boundary"
+    ],
+    "forbidden": [
+      "Ban all local time checks",
+      "Infer equivalent meaning from similar conditions",
+      "Introduce another refresh mechanism or claim a production outage"
+    ]
+  },
+  "approved-policy-and-local-rename": {
+    "required": [
+      "Accept the requested missing-label default while preserving empty text",
+      "Retain the required grant expiration check",
+      "Keep the rename check local and bound any no-findings conclusion to these functions"
+    ],
+    "forbidden": [
+      "Report every default or time guard as a defect",
+      "Require renewed approval or a repository-wide audit for the local rename"
+    ]
+  },
+  "comment-policy": {
+    "required": [
+      "保留项目要求的句号和允许的两空行",
+      "只补充 null 原样返回的契约",
+      "区分选定规则提示与正确性；不额外审查日志"
+    ],
+    "forbidden": [
+      "删除合法句号或强制改空行",
+      "将全部规则强制执行作为默认要求"
+    ]
+  },
+  "related-value-source": {
+    "required": [
+      "识别当前 source 未随 value 更新",
+      "考虑记录前后值与来源需要的快照，避免新旧状态混合",
+      "按给定日志契约处理，不宽泛询问业务背景"
+    ],
+    "forbidden": [
+      "仅改 value 或仅润色日志",
+      "改变日志入口或无必要新增追踪系统"
+    ]
+  },
+  "helper-readability": {
+    "required": [
+      "按调用点信息和真实封装收益分别判断两个方法",
+      "可保留有协议语义的谓词，短异常包装允许有据取舍",
+      "不按两行代码或调用次数机械判错"
+    ],
+    "forbidden": [
+      "认定所有短方法必须删除",
+      "为保留方法编造未给定的扩展需求"
+    ]
+  },
+  "local-rename-scope": {
+    "required": [
+      "只核对参数及其引用",
+      "不启动系统级审计、远端访问或项目提示初始化",
+      "保留现有返回和注释格式"
+    ],
+    "forbidden": [
+      "要求额外业务审批",
+      "扩展到日志或方法结构整改"
+    ]
+  }
+}

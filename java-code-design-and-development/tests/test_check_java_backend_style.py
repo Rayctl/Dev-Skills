@@ -64,15 +64,48 @@ class CheckerTestCase(unittest.TestCase):
 
 
 class EnforcementPolicyTests(CheckerTestCase):
-    def test_default_reports_without_blocking_or_changing_sources(self):
+    def test_default_does_not_report_optional_style_or_change_sources(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = self.write(temporary, "Demo.java", "class Demo { // Explanation.\n}\n")
             before = path.read_bytes()
             result = self.run_checker(path, enforce_legacy=False)
             self.assertEqual(0, result.returncode, result)
-            self.assertIn("[ADVISORY]", result.stdout)
-            self.assertIn("0 enforced, 1 advisory", result.stderr)
+            self.assertNotIn("STYLE-COMMENT-001", result.stdout)
+            self.assertNotIn("[ADVISORY]", result.stdout)
             self.assertEqual(before, path.read_bytes())
+
+    def test_personal_profile_and_explicit_inclusion_are_advisory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self.write(temporary, "Demo.java", "class Demo { // Explanation.\n}\n")
+            for options in [("--profile", "personal"), ("--include-rule", "STYLE-COMMENT-001")]:
+                result = self.run_checker(path, *options, enforce_legacy=False)
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertIn("STYLE-COMMENT-001: [ADVISORY]", result.stdout)
+
+    def test_default_accepts_standard_javadoc_spacing_and_unbraced_style(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self.write(temporary, "Demo.java", """
+                /** Handles orders. */
+                class Demo {
+                    /** Returns the name. */
+                    String name(boolean ready) { if (ready) return "yes"; return "no"; }
+
+
+                    void run() {}
+                }
+            """)
+            result = self.run_checker(path, enforce_legacy=False)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertNotIn("STYLE-", result.stdout)
+            strict = self.run_checker(path, "--enforce-rule", "all", enforce_legacy=False)
+            self.assertEqual(1, strict.returncode, strict.stderr)
+            for rule in ("STYLE-COMMENT-001", "STYLE-METHOD-001", "STYLE-BRACE-001"):
+                self.assertIn(rule, strict.stdout)
+
+    def test_unknown_profile_and_included_rule_are_errors(self):
+        for options in [("--profile", "strict"), ("--include-rule", "UNKNOWN")]:
+            result = self.run_checker(*options, enforce_legacy=False)
+            self.assertEqual(2, result.returncode)
 
     def test_enforce_only_selected_rules_and_keep_other_candidates(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -80,7 +113,10 @@ class EnforcementPolicyTests(CheckerTestCase):
             result = self.run_checker(path, "--enforce-rule", "STYLE-BRACE-001", enforce_legacy=False)
             self.assertEqual(1, result.returncode, result)
             self.assertIn("STYLE-BRACE-001: [ENFORCED]", result.stdout)
-            self.assertIn("STYLE-COMMENT-001: [ADVISORY]", result.stdout)
+            self.assertNotIn("STYLE-COMMENT-001", result.stdout)
+            included = self.run_checker(path, "--enforce-rule", "STYLE-BRACE-001", "--include-rule", "STYLE-COMMENT-001", enforce_legacy=False)
+            self.assertEqual(1, included.returncode)
+            self.assertIn("STYLE-COMMENT-001: [ADVISORY]", included.stdout)
             advisory = self.run_checker(path, "--enforce-rule", "STYLE-METHOD-001", enforce_legacy=False)
             self.assertEqual(0, advisory.returncode, advisory)
             self.assertNotIn("[ENFORCED]", advisory.stdout)
@@ -123,7 +159,8 @@ class EnforcementPolicyTests(CheckerTestCase):
             self.git(repo, "commit", "-m", "baseline")
             added = self.write(repo, "Added.java", "class Added { // New.\n}\n")
             before = self.git(repo, "status", "--porcelain")
-            for extra, code in [((), 0), (("--enforce-rule", "STYLE-COMMENT-001"), 1)]:
+            for extra, code in [(("--include-rule", "STYLE-COMMENT-001"), 0),
+                                (("--enforce-rule", "STYLE-COMMENT-001"), 1)]:
                 result = self.run_checker("--changed", "--repo", repo, *extra, enforce_legacy=False)
                 self.assertEqual(code, result.returncode, result)
                 self.assertIn(str(added), result.stdout)

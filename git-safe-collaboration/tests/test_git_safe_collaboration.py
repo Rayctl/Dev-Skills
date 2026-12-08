@@ -87,10 +87,11 @@ class GitSafeCollaborationTests(unittest.TestCase):
     def test_run_git_preserves_lazy_fetch_policy_for_approved_write(self) -> None:
         completed = mock.Mock(returncode=0, stdout="", stderr="")
 
-        with mock.patch.dict(
-            git_safe_collaboration.os.environ,
+        # Do not clear the native process environment: on Windows restoring an
+        # empty Git config value can remove it while GIT_CONFIG_COUNT remains.
+        with mock.patch.object(
+            git_safe_collaboration.os, "environ",
             {"GIT_NO_LAZY_FETCH": "caller-policy"},
-            clear=True,
         ), mock.patch.object(
             git_safe_collaboration.subprocess,
             "run",

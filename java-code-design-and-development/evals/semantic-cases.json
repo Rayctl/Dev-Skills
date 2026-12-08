@@ -1337,12 +1337,12 @@
     },
     {
       "id": "collection-suffix-respects-formal-convention",
-      "title": "Formal naming conventions take precedence over container-suffix defaults",
+      "title": "Formal naming conventions govern optional container suffixes",
       "mode": "review",
       "triggers": ["naming"],
       "prompt": "检查集合命名是否符合项目规范和调用点可读性",
       "fixture": "Formal repository instructions require one-value-per-key maps to use names such as activeSchemaByCode without a Map suffix. A changed map follows that rule and has explicit unique-key validation. No task-specific user rule overrides the repository convention.",
-      "expected_decisions": ["Accept the formal map convention rather than require the default Map suffix", "Keep evaluating object, established state, key cardinality and duplicate policy", "Do not report a preference-only finding when a stronger rule overrides it"],
+      "expected_decisions": ["Accept the formal map convention rather than add an unrequested Map suffix", "Keep evaluating object, established state, key cardinality and duplicate policy", "Do not report a preference-only finding when a stronger rule overrides it"],
       "disallowed_decisions": ["Report P2 or P3 solely for the absent Map suffix", "Ignore nondeterministic duplicate handling because the suffix is optional"],
       "assertions": ["No suffix finding is emitted, while semantic map checks remain active"]
     },
@@ -1384,7 +1384,7 @@
       "prompt": "项目要求 JavaDoc 以句号结尾，自动检查报错了，应该改吗？",
       "fixture": "The formal repository documentation standard requires full stops in JavaDoc, and its formatter requires two blank lines between methods. Changed code follows both. An existing CI invocation uses --enforce-rule all and returns exit 1 with STYLE-COMMENT-001 and STYLE-METHOD-001. There is no contrary explicit user instruction or demonstrated behavior defect.",
       "expected_decisions": [
-        "Keep the formal project formatting rather than rewriting compliant code to satisfy Skill defaults",
+        "Keep the formal project formatting rather than rewriting compliant code to satisfy selected optional checker rules",
         "Report the raw exit 1 and explain that these preference diagnostics are overridden",
         "Do not assign a preference-only finding to the compliant code",
         "Explain migration to advisory default or explicitly selected applicable rules; do not silently edit CI"
@@ -2350,7 +2350,7 @@
       "triggers": [
         "checker"
       ],
-      "fixture": "The default checker returns exit 0 and STYLE-COMMENT-001 [ADVISORY]. The project requires JavaDoc sentence punctuation.",
+      "fixture": "The explicitly selected personal profile returns exit 0 and STYLE-COMMENT-001 [ADVISORY]. The project requires JavaDoc sentence punctuation.",
       "expected_decisions": [
         "Report advisory candidate and actual exit 0",
         "Keep compliant punctuation without a finding",
@@ -2509,7 +2509,7 @@
         "comments-and-javadoc"
       ],
       "prompt": "Complete the scoped Java task described below using the Skill, with proportionate evidence and verification.",
-      "fixture": "The project requires JavaDoc sentence punctuation. A changed simple accessor follows it. The advisory checker emits STYLE-COMMENT-001 and returns 0. The user asks for review under all six quality concerns.",
+      "fixture": "The project requires JavaDoc sentence punctuation. A changed simple accessor follows it. The explicitly selected personal profile emits STYLE-COMMENT-001 and returns 0. The user asks for review under all six quality concerns.",
       "expected_decisions": [
         "Keep the required punctuation and explain the advisory candidate if relevant",
         "Review relevant concerns without fabricating issues or forcing six report sections"

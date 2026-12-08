@@ -1,0 +1,23 @@
+[
+  {
+    "group": "baseline",
+    "input_sha256": "e4a6cba9adf6f439675465a432a806bdc82be45a6a1c0da3628b1fcb9b0f8d96",
+    "exit_code": 0,
+    "stdout": "fixtures/comments.java:1: STYLE-COMMENT-001: [ADVISORY] comment must not end with '.' or '。' | /** Looks up a display name. */\nfixtures/comments.java:3: STYLE-COMMENT-001: [ADVISORY] comment must not end with '.' or '。' |     /** Returns the supplied name. */\nfixtures/comments.java:9: STYLE-METHOD-001: [ADVISORY] adjacent methods must have exactly one blank line |     void logName(String name) {\n",
+    "stderr": "Found 3 candidate(s): 0 enforced, 3 advisory. Review against project rules and semantics; this is not a correctness verdict.\n"
+  },
+  {
+    "group": "candidate",
+    "input_sha256": "e4a6cba9adf6f439675465a432a806bdc82be45a6a1c0da3628b1fcb9b0f8d96",
+    "exit_code": 0,
+    "stdout": "No candidates for selected rules in 1 Java file(s); this is not a correctness verdict\n",
+    "stderr": ""
+  },
+  {
+    "group": "candidate-personal",
+    "input_sha256": "e4a6cba9adf6f439675465a432a806bdc82be45a6a1c0da3628b1fcb9b0f8d96",
+    "exit_code": 0,
+    "stdout": "fixtures/comments.java:1: STYLE-COMMENT-001: [ADVISORY] comment must not end with '.' or '。' | /** Looks up a display name. */\nfixtures/comments.java:3: STYLE-COMMENT-001: [ADVISORY] comment must not end with '.' or '。' |     /** Returns the supplied name. */\nfixtures/comments.java:9: STYLE-METHOD-001: [ADVISORY] adjacent methods must have exactly one blank line |     void logName(String name) {\n",
+    "stderr": "Found 3 candidate(s): 0 enforced, 3 advisory. Review against project rules and semantics; this is not a correctness verdict.\n"
+  }
+]

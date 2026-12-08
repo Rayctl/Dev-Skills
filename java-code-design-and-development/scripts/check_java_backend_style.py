@@ -27,6 +27,7 @@ RULE_IDS = (
     "STYLE-COMMENT-001", "STYLE-METHOD-001", "STYLE-CATCH-001",
     "STYLE-GUARD-001", "STYLE-INTENT-001", "STYLE-BRACE-001",
 )
+REVIEW_RULES = {"STYLE-CATCH-001", "STYLE-GUARD-001", "STYLE-INTENT-001"}
 
 CLASS_PATTERN = re.compile(r"\b(class|interface|enum|record)\b")
 IDENTIFIER_PATTERN = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*\s*$")
@@ -1260,13 +1261,21 @@ def build_parser():
         ),
     )
     parser.add_argument(
+        "--profile", choices=("review", "personal"), default="review",
+        help="review (default): semantic-review candidates only; personal: all legacy style candidates",
+    )
+    parser.add_argument(
+        "--include-rule", action="append", default=[], choices=RULE_IDS,
+        help="also report this optional style rule without enforcing it; repeatable",
+    )
+    parser.add_argument(
         "--enforce-rule",
         action="append",
         default=[],
         choices=(*RULE_IDS, "all"),
         help=(
             "return exit 1 for findings of this explicitly binding rule; repeatable. "
-            "Default: report advisory findings with exit 0. 'all' restores legacy "
+            "Also enables the selected rule. Default: review candidates with exit 0. 'all' restores legacy "
             "fail-on-any-finding behavior; no repository policy is inferred."
         ),
     )
@@ -1315,6 +1324,9 @@ def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
     enforced_rules = set(RULE_IDS if "all" in args.enforce_rule else args.enforce_rule)
+    active_rules = set(RULE_IDS if args.profile == "personal" else REVIEW_RULES)
+    active_rules.update(args.include_rule)
+    active_rules.update(enforced_rules)
 
     if args.changed and args.line_range:
         parser.error("--changed and --line-range cannot be combined")
@@ -1353,7 +1365,8 @@ def main(argv=None):
                 return 0
             scopes = {path: None for path in files}
 
-        findings = scan(scopes)
+        findings = [(path, finding) for path, finding in scan(scopes)
+                    if finding.rule in active_rules]
     except InputError as error:
         print("ERROR: %s" % error, file=sys.stderr)
         return 2
@@ -1380,7 +1393,7 @@ def main(argv=None):
             file=sys.stderr,
         )
         return 1 if enforced_count else 0
-    print("No deterministic style violations found in %d Java file(s)" % len(scopes))
+    print("No candidates for selected rules in %d Java file(s); this is not a correctness verdict" % len(scopes))
     return 0
 
 

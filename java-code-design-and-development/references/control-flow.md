@@ -80,7 +80,7 @@ A demonstrated local reading problem is `P3`. Hidden validation order, error pre
 
 ## Braces
 
-As the default preference, every Java `if`, `else`, `for`, `while`, and `do while` body uses braces, including a single `return`, `throw`, `break`, or `continue`. Explicit user rules and formal repository conventions take precedence. An `else if` chain is valid when every actual branch body is braced; no extra wrapper is needed around the chain.
+Follow the repository/user brace convention. When braces are required, apply them to every `if`, `else`, `for`, `while`, and `do while` body, including a single `return`, `throw`, `break`, or `continue`. Without an established policy, preserve readable existing style and judge actual control-flow risk; missing braces alone are not a universal defect. An `else if` chain is valid when every actual branch body is braced; no extra wrapper is needed around the chain.
 
 ```java
 if (request == null) {

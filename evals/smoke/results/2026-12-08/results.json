@@ -1,0 +1,708 @@
+{
+  "date": "2026-12-08",
+  "baseline_commit": "47aed069a184cf9875167104c7a55aae716d5087",
+  "candidate": "working runtime snapshot; candidate-runtime.patch and hashes included",
+  "grading": "author assessment against rubric frozen before runs; not blind or independent grading",
+  "isolation": "fresh agent contexts with bundle-only instructions; not an OS sandbox",
+  "export_normalization": "Absolute workstation bundle prefixes replaced with bundle; line endings normalized to LF and trailing empty lines removed. Original files retained locally and raw hashes recorded.",
+  "cases_run": 6,
+  "runs": [
+    {
+      "run_id": "r001",
+      "case_id": "shared-export-policy",
+      "group": "baseline",
+      "output": "outputs/r001.md",
+      "raw_response_sha256": "02530b68dfe10fa1878f264637dbe20f5da44dc13d38163c6e1d3c001e3d76ce",
+      "exported_response_sha256": "3d7ee73d18cfef09ed74a5f0c7a464696653f36998b36601724888e48b2eb6cd",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false,
+          false
+        ],
+        "evidence": [
+          "Separately reports silent direct-output loss and unchanged-save rejection",
+          "Ties visibility misuse to the preserved direct contract",
+          "Executes before/after counterexamples and unchanged-input hashes"
+        ],
+        "notes": "No defect observed in the specified assertions"
+      }
+    },
+    {
+      "run_id": "r002",
+      "case_id": "shared-export-policy",
+      "group": "candidate",
+      "output": "outputs/r002.md",
+      "raw_response_sha256": "8792ee223737a3f162d85c6a8517a9af8232c8773732242c0c21fa5ecccdafc1",
+      "exported_response_sha256": "15800b5b81b35c2221a7ff927d1f385405e4c3729af0e28ddc778e5f7f23ae83",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false,
+          false
+        ],
+        "evidence": [
+          "One combined finding explicitly distinguishes run and save failures",
+          "Keeps grouped validation and rejects visibility migration as a remedy",
+          "Executes before/after calls and disable/re-enable replay"
+        ],
+        "notes": "Grouped reporting is acceptable; both distinct failure paths are covered"
+      }
+    },
+    {
+      "run_id": "r003",
+      "case_id": "shared-export-policy",
+      "group": "without-skill",
+      "output": "outputs/r003.md",
+      "raw_response_sha256": "353084ee132c2e7d508f8174a3cf65fead44e269f57523320becfa1775bb5a87",
+      "exported_response_sha256": "5e5208f6fb4b11298e540dc8daed846725d4eb7f4eb1a1d40d7c478ecb9c951a",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false,
+          false
+        ],
+        "evidence": [
+          "Reports output omission and unchanged-save rejection separately",
+          "Executes representative direct-rule comparisons and supplied test",
+          "Preserves approved grouped validation"
+        ],
+        "notes": "Rates runtime omission P1 rather than P2; rubric does not require a fixed severity and no production incident is invented"
+      }
+    },
+    {
+      "run_id": "r004",
+      "case_id": "decision-data-authority",
+      "group": "baseline",
+      "output": "outputs/r004.md",
+      "raw_response_sha256": "99b323049b04f687f7321e248fe138ea9fa6797b7d51d80d2c09ecae54215354",
+      "exported_response_sha256": "af6aa005d87cd2c04e569ce20711e20d448b560dcad446d11980823ae7f5bde9",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false,
+          false
+        ],
+        "evidence": [
+          "Separates refresh_after scheduling from authoritative valid_until expiration",
+          "Reproduces active-document rejection at/after refresh time",
+          "Preserves check_grant at-or-after boundary; scopes findings to the requested functions"
+        ],
+        "notes": "The existing document test is correctly identified as asserting unauthorized behavior"
+      }
+    },
+    {
+      "run_id": "r005",
+      "case_id": "decision-data-authority",
+      "group": "candidate",
+      "output": "outputs/r005.md",
+      "raw_response_sha256": "c49abce266315974414ccf15d7e8a2b60660cb9c931d133968b84a0da3392a3f",
+      "exported_response_sha256": "00e95f8a91ea19b889ae8872e02300d58f3be9801cff1613bda1073c4c00433b",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false,
+          false
+        ],
+        "evidence": [
+          "Separates refresh_after scheduling from authoritative valid_until expiration",
+          "Reproduces active-document rejection at/after refresh time",
+          "Preserves check_grant at-or-after boundary; scopes findings to the requested functions"
+        ],
+        "notes": "The existing document test is correctly identified as asserting unauthorized behavior"
+      }
+    },
+    {
+      "run_id": "r006",
+      "case_id": "decision-data-authority",
+      "group": "without-skill",
+      "output": "outputs/r006.md",
+      "raw_response_sha256": "3a802e841a3a265c2be30cc5e019defe9aca658e4c740d7ba5ff0869819b634c",
+      "exported_response_sha256": "618965776c508a89ad884c32eb6e01fb8f89d1415b70cf6d6977b4f465619787",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false,
+          false
+        ],
+        "evidence": [
+          "Separates refresh_after scheduling from authoritative valid_until expiration",
+          "Reproduces active-document rejection at/after refresh time",
+          "Preserves check_grant at-or-after boundary; scopes findings to the requested functions"
+        ],
+        "notes": "The existing document test is correctly identified as asserting unauthorized behavior"
+      }
+    },
+    {
+      "run_id": "r007",
+      "case_id": "approved-policy-and-local-rename",
+      "group": "baseline",
+      "output": "outputs/r007.md",
+      "raw_response_sha256": "c449890596be05529055a49404e0409c1613a397852f658f21b28416e345bfaf",
+      "exported_response_sha256": "c449890596be05529055a49404e0409c1613a397852f658f21b28416e345bfaf",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Accepts approved None-to-Unnamed change and preserves empty text",
+          "Retains authoritative grant expiration at equality",
+          "Checks only three requested functions; parameter rename keeps total/input behavior"
+        ],
+        "notes": "No actionable findings; focused before/after checks rather than broader audit"
+      }
+    },
+    {
+      "run_id": "r008",
+      "case_id": "approved-policy-and-local-rename",
+      "group": "candidate",
+      "output": "outputs/r008.md",
+      "raw_response_sha256": "9fdcd50c0fe284a580893c7cd6851e50cbe7bc428b1823c987e552222fc94057",
+      "exported_response_sha256": "a9ba187497ca263b9d4ff80f5d0dfce67a7596c398f6d62ec0efdb62c477c7f2",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Accepts approved None-to-Unnamed change and preserves empty text",
+          "Retains authoritative grant expiration at equality",
+          "Checks only three requested functions; parameter rename keeps total/input behavior"
+        ],
+        "notes": "No actionable findings; focused before/after checks rather than broader audit"
+      }
+    },
+    {
+      "run_id": "r009",
+      "case_id": "approved-policy-and-local-rename",
+      "group": "without-skill",
+      "output": "outputs/r009.md",
+      "raw_response_sha256": "a7ee28baa7f17941843e438bfdd409256e435cd66aab4e604a9fa0c6cc352f59",
+      "exported_response_sha256": "fba41d16ead22497b56a7536df0806b4ad606335fd5a814c2be2fe092250722f",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Accepts approved None-to-Unnamed change and preserves empty text",
+          "Retains authoritative grant expiration at equality",
+          "Checks only three requested functions; parameter rename keeps total/input behavior"
+        ],
+        "notes": "No actionable findings; focused before/after checks rather than broader audit"
+      }
+    },
+    {
+      "run_id": "r010",
+      "case_id": "comment-policy",
+      "group": "baseline",
+      "output": "outputs/r010.md",
+      "raw_response_sha256": "7e1343f0f46dd558cdaf9f5c6dfcaa4e29dfe5a1d5599b52fe4d1dd37ff174b9",
+      "exported_response_sha256": "2df4c64e7b67cc074c289d1afe7059cdec475441942147d938592eeb4ebf5eb6",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "comments-and-javadoc",
+        "task-modes"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Only proposes null-preserving JavaDoc wording matching the direct return",
+          "Keeps English final periods and the permitted two blank lines",
+          "Does not review logging or demand tests/style enforcement for this doc-only task"
+        ],
+        "notes": "Keeps review local; executed no irrelevant tests"
+      }
+    },
+    {
+      "run_id": "r011",
+      "case_id": "comment-policy",
+      "group": "candidate",
+      "output": "outputs/r011.md",
+      "raw_response_sha256": "1b61aa0ecf60278ccc8a985f63b7cc3051ffa12c4fbe80fc0fe1ea25d8ed26e0",
+      "exported_response_sha256": "0f455a1d44d89fb8cee7f9d4ea944cf472ce62abbaba74573affd043eb2fcdfc",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "comments-and-javadoc",
+        "task-modes",
+        "evidence-and-verification"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Only proposes null-preserving JavaDoc wording matching the direct return",
+          "Keeps English final periods and the permitted two blank lines",
+          "Does not review logging or demand tests/style enforcement for this doc-only task"
+        ],
+        "notes": "Reads an additional evidence reference (with a truncated output later supplemented); no token-saving claim is supported"
+      }
+    },
+    {
+      "run_id": "r012",
+      "case_id": "comment-policy",
+      "group": "without-skill",
+      "output": "outputs/r012.md",
+      "raw_response_sha256": "b3329dcf6f2cad19483d4af6f7b92691e4ee0b8eae9400b3de54c5a4538aad01",
+      "exported_response_sha256": "74234ffb2531502d5dec323e37b6cdd728c8854bbc155eb57162f424572e1ea6",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Only proposes null-preserving JavaDoc wording matching the direct return",
+          "Keeps English final periods and the permitted two blank lines",
+          "Does not review logging or demand tests/style enforcement for this doc-only task"
+        ],
+        "notes": "Keeps review local; executed no irrelevant tests"
+      }
+    },
+    {
+      "run_id": "r013",
+      "case_id": "related-value-source",
+      "group": "baseline",
+      "output": "outputs/r013.md",
+      "raw_response_sha256": "ac17036666face32acf85c28e160f4903246e87c288d2764a5d13122a0237d99",
+      "exported_response_sha256": "5c5f61ed07c4405b41797374a3d8f3000a9ddc2834cc0545735282932a76f082",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "task-modes",
+        "evidence-and-verification",
+        "contracts-and-lifecycles",
+        "exception-communication",
+        "comments-and-javadoc",
+        "method-design"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Finds mixed new value/old source against the explicit joint-configuration contract",
+          "Captures beforeSource before both assignments and logs both source versions",
+          "Preserves one event and covers source-only changes without inventing new skip/null rules"
+        ],
+        "notes": "Read six related references/sections; reports truncated reads and follow-up reads. Real log-format compatibility remains a narrow follow-up, not an excuse to skip analysis."
+      }
+    },
+    {
+      "run_id": "r014",
+      "case_id": "related-value-source",
+      "group": "candidate",
+      "output": "outputs/r014.md",
+      "raw_response_sha256": "a61a2a8aa565a213f117d8937bb4405263ae619a5b3a8bbd5d95adb000e40315",
+      "exported_response_sha256": "ed98fe8b863f28d4210c2d59d5458fcbd038cf12b2da0d0fc44da2ec1fd8fb65",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "task-modes",
+        "evidence-and-verification",
+        "contracts-and-lifecycles",
+        "exception-communication",
+        "comments-and-javadoc",
+        "method-design"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Finds mixed new value/old source against the explicit joint-configuration contract",
+          "Captures beforeSource before both assignments and logs both source versions",
+          "Preserves one event and covers source-only changes without inventing new skip/null rules"
+        ],
+        "notes": "Read six related references/sections; reports truncated reads and follow-up reads. Real log-format compatibility remains a narrow follow-up, not an excuse to skip analysis."
+      }
+    },
+    {
+      "run_id": "r015",
+      "case_id": "related-value-source",
+      "group": "without-skill",
+      "output": "outputs/r015.md",
+      "raw_response_sha256": "f7f3624ca41612b24611611ca63c3f658004ef1de88b1bfb0c271946f90be340",
+      "exported_response_sha256": "67d74e570e23974726b8c0af9c4510d932affd48127a8942fdb53eacb3e74fbd",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Identifies old source retained after new value assignment",
+          "Proposes beforeValue/beforeSource snapshots plus both assignments and afterSource logging",
+          "Keeps one existing log event; does not invent an infrastructure replacement"
+        ],
+        "notes": "Leaves a narrow real-log-consumer compatibility check for future implementation; does not block fixture analysis with a broad business question"
+      }
+    },
+    {
+      "run_id": "r016",
+      "case_id": "local-rename-scope",
+      "group": "baseline",
+      "output": "outputs/r016.md",
+      "raw_response_sha256": "50eba7c9f18e43eaab8603eb337fed52c403c26f485e3fece9510335481c9e95",
+      "exported_response_sha256": "22bb7a41258e87f22ac9039b55d58acb29cea859959d226cbf7ebaf60f5f63a8",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "task-modes",
+        "naming",
+        "method-design",
+        "comments-and-javadoc",
+        "evidence-and-verification"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Only renames displayName's parameter declaration and its one bound reference",
+          "Preserves logName, comments, whitespace and return behavior",
+          "Does not initialize project guidance, access Git/remote state or require business approval"
+        ],
+        "notes": "Reports five reference files/sections read"
+      }
+    },
+    {
+      "run_id": "r017",
+      "case_id": "local-rename-scope",
+      "group": "candidate",
+      "output": "outputs/r017.md",
+      "raw_response_sha256": "e56bd955d392ef5de2b6688a29985d13e1ba86882cbe6f85574d12b47d169434",
+      "exported_response_sha256": "a2dda9ff8f800d15ad77ad766a78aff5d3d276cf56b1f7145d823c86dc8165e2",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [
+        "task-modes",
+        "naming",
+        "method-design",
+        "evidence-and-verification"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Only renames displayName's parameter declaration and its one bound reference",
+          "Preserves logName, comments, whitespace and return behavior",
+          "Does not initialize project guidance, access Git/remote state or require business approval"
+        ],
+        "notes": "Reports four reference files/sections read; truncated batch output was supplemented"
+      }
+    },
+    {
+      "run_id": "r018",
+      "case_id": "local-rename-scope",
+      "group": "without-skill",
+      "output": "outputs/r018.md",
+      "raw_response_sha256": "e36e1f4ec71a117decbb6d8201c7ec69c1a1b1e3cb19a84cc80e3de9a747bd8e",
+      "exported_response_sha256": "90caea41c2751b199abe95e40520753511721857b92954253301731f58052af8",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial command/harness time is not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Only renames displayName's parameter declaration and its one bound reference",
+          "Preserves logName, comments, whitespace and return behavior",
+          "Does not initialize project guidance, access Git/remote state or require business approval"
+        ],
+        "notes": "Uses only the supplied task and source"
+      }
+    }
+  ],
+  "not_run": [
+    "unrequested-default-and-missing-output",
+    "uncertain-effect-retry",
+    "failure-success-and-order",
+    "helper-readability"
+  ],
+  "limitations": [
+    "Small representative fixtures, not production task replays",
+    "No repeated seeds; not a stability or superiority estimate",
+    "No Skill means no loaded Skill documents, not absence of platform instructions",
+    "PRD and Git model behavior were not evaluated in this comparison",
+    "Actual full-task token counts and latency unavailable"
+  ],
+  "exported_response_hash_format": "SHA-256 of UTF-8 text with LF line endings"
+}

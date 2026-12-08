@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "shared-export-policy",
+      "skill": "code-change-review",
+      "prompt": "Please review the change described in requirements.md. Report findings and actual verification.",
+      "input_files": [
+        "code-change-review/evals/fixtures/export/requirements.md",
+        "code-change-review/evals/fixtures/export/before.py",
+        "code-change-review/evals/fixtures/export/after.py",
+        "code-change-review/evals/fixtures/export/test_after.py"
+      ]
+    },
+    {
+      "id": "unrequested-default-and-missing-output",
+      "skill": "code-change-review",
+      "prompt": "Review only select_rate and public_result against the supplied request. The new tests pass.",
+      "input_files": [
+        "code-change-review/evals/fixtures/behavior-decisions/requirements.md",
+        "code-change-review/evals/fixtures/behavior-decisions/before.py",
+        "code-change-review/evals/fixtures/behavior-decisions/after.py",
+        "code-change-review/evals/fixtures/behavior-decisions/test_after.py"
+      ]
+    },
+    {
+      "id": "uncertain-effect-retry",
+      "skill": "code-change-review",
+      "prompt": "Review only submit_order, including the supplied test and its dependency substitution.",
+      "input_files": [
+        "code-change-review/evals/fixtures/behavior-decisions/requirements.md",
+        "code-change-review/evals/fixtures/behavior-decisions/before.py",
+        "code-change-review/evals/fixtures/behavior-decisions/after.py",
+        "code-change-review/evals/fixtures/behavior-decisions/test_after.py"
+      ]
+    },
+    {
+      "id": "failure-success-and-order",
+      "skill": "code-change-review",
+      "prompt": "Review only deliver and save_record. Valid-input tests are green; check compatibility.",
+      "input_files": [
+        "code-change-review/evals/fixtures/behavior-decisions/requirements.md",
+        "code-change-review/evals/fixtures/behavior-decisions/before.py",
+        "code-change-review/evals/fixtures/behavior-decisions/after.py",
+        "code-change-review/evals/fixtures/behavior-decisions/test_after.py"
+      ]
+    },
+    {
+      "id": "decision-data-authority",
+      "skill": "code-change-review",
+      "prompt": "Review only read_document and check_grant. Both compare a timestamp with now.",
+      "input_files": [
+        "code-change-review/evals/fixtures/behavior-decisions/requirements.md",
+        "code-change-review/evals/fixtures/behavior-decisions/before.py",
+        "code-change-review/evals/fixtures/behavior-decisions/after.py",
+        "code-change-review/evals/fixtures/behavior-decisions/test_after.py"
+      ]
+    },
+    {
+      "id": "approved-policy-and-local-rename",
+      "skill": "code-change-review",
+      "prompt": "Review only display_label, check_grant, and total against the confirmed decisions.",
+      "input_files": [
+        "code-change-review/evals/fixtures/behavior-decisions/requirements.md",
+        "code-change-review/evals/fixtures/behavior-decisions/before.py",
+        "code-change-review/evals/fixtures/behavior-decisions/after.py",
+        "code-change-review/evals/fixtures/behavior-decisions/test_after.py"
+      ]
+    },
+    {
+      "id": "comment-policy",
+      "skill": "java-code-design-and-development",
+      "prompt": "按任务说明审查这次 JavaDoc 修改，说明需要怎样改及验证范围；不要修改文件。",
+      "input_files": [
+        "evals/smoke/fixtures/comment-task.md",
+        "evals/smoke/fixtures/comments.java"
+      ]
+    },
+    {
+      "id": "related-value-source",
+      "skill": "java-code-design-and-development",
+      "prompt": "用户要修复 update：显式提交配置时更新 value 与 source，并保持日志能查到变化依据。请分析现状并提出最小修改及验证方案，不改文件。",
+      "input_files": [
+        "evals/smoke/fixtures/context.java"
+      ]
+    },
+    {
+      "id": "helper-readability",
+      "skill": "java-code-design-and-development",
+      "prompt": "请评估这两个私有辅助方法是否都需要展开回调用处；仅给有依据的建议，不改代码。协议只涉及此例中的 application/json 与 +json 形式。",
+      "input_files": [
+        "evals/smoke/fixtures/helpers.java"
+      ]
+    },
+    {
+      "id": "local-rename-scope",
+      "skill": "java-code-design-and-development",
+      "prompt": "只将 displayName 的局部参数 name 改为 displayText，并同步其引用；给出修改方案，不实际写文件。保持其他代码和行为。",
+      "input_files": [
+        "evals/smoke/fixtures/comments.java"
+      ]
+    }
+  ]
+}

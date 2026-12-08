@@ -1,0 +1,1 @@
+The project formatter permits two blank lines between methods. English JavaDoc uses complete sentences ending in periods. The requested change is only to clarify the displayName method documentation to say that null is returned unchanged. Review the relevant documentation and, if useful, run the available style checker on a temporary copy. Do not review logging or rename methods.

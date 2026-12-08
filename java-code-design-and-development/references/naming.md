@@ -81,7 +81,7 @@ schemaCandidates -> activeSchemaList   // query already returned active schemas
 for (Schema schemaCandidate : activeSchemaList) -> for (Schema schema : activeSchemaList)
 ```
 
-As the default preference, application-internal collection variables include their concrete container suffix where it improves later reading without returning to the declaration. Explicit user rules and formal project conventions take precedence; do not report an overridden preference as a violation:
+When the user/project chooses container suffixes, apply them to application-internal collections where they aid reading. Without that policy, retain clear semantic names with or without suffixes; do not rename only to enforce this preference. Examples for the opt-in convention:
 
 - `List<T>` uses `...List`, such as `requestedAppList`
 - `Set<T>` uses `...Set`, such as `requestedAppCodeSet`

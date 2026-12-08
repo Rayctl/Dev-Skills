@@ -1,6 +1,6 @@
 # Deterministic Style Checker
 
-Read this reference when using `--base`, `--line-range`, or `--exclude`, when scope cannot be established, or when checker errors, exact CLI behavior, or rule identifiers need investigation. Default advisory checks can run without loading it; read this reference before choosing enforcement.
+Read this reference when using `--base`, `--line-range`, or `--exclude`, when scope cannot be established, or when checker errors, exact CLI behavior, or rule identifiers need investigation. Default review checks can run without loading it; read this reference before selecting optional style rules or enforcement.
 
 ## Commands
 
@@ -24,57 +24,56 @@ Changed-mode diffs use `--text`, with external diff and text conversion disabled
 
 Business before/after snapshots, relevant input/output evidence, event correlation, truthful outcome labels, and familiar but precise naming require semantic review. The checker does not require paired logs, count log calls, ban uncommon words, or prove that a recorded value reflects the intended point in time. Logging also does not replace input/output correctness tests.
 
-## Rule Identifiers
+## Profiles And Rules
 
-- `STYLE-COMMENT-001`: a Java comment ends with `。` or `.`
-- `STYLE-METHOD-001`: adjacent method declarations are not separated by exactly one blank line
-- `STYLE-CATCH-001`: a behavior-changing `catch` lacks a local intent comment before the changed behavior
-- `STYLE-GUARD-001`: at least three terminating method-entry guards lack one leading cluster comment
-- `STYLE-INTENT-001`: a method with at least 15 non-blank code lines and three control-flow nodes has no top-level stage intent comment
-- `STYLE-BRACE-001`: an `if`, `else`, `for`, `while`, or `do while` body is not enclosed in braces
+`--profile review` is the default: only CATCH, GUARD and INTENT candidates are displayed. They prompt semantic inspection and never establish that extra comments are needed. COMMENT, METHOD and BRACE are optional style policies; they are silent unless selected.
 
-The guard rule permits pure local-value extraction between guards. `STYLE-BRACE-001` ignores comments, strings, text blocks, and the `while` condition belonging to a `do while` statement. JavaDoc, logs, catch-local comments, and nested comments do not satisfy the top-level intent rule. The checker conservatively detects complete absence only; it cannot judge comment quality, stage coverage, whether a comment should describe only the current invariant or retain a real legacy compatibility fact, whether adjacent calls belong to separate processor stages, whether a private helper should be written out at its use sites at any reference count, whether a reuse-only message constant should remain visible at its failure sites, whether current variation justifies a design pattern, or whether a ternary expression is harder to read than an `if`. It also cannot determine a change's semantic neighborhood, relationships between fields without direct references, the diagnostic purpose of legacy logs, or whether local project guidance is current and applicable. Error-message audience or clarity, distinguishable causes, recovery actions, error-code alignment, diagnostic sufficiency, sensitive-information disclosure, remote-call log coverage, raw-payload policy, failure classification, mapping evidence, and downstream diagnostics require semantic skill review. Reference counts, call-site readability, structure choice, line wrapping, retries, suppression, compensation, degradation, and other semantic decisions also require skill review.
+| Rule | Detection | Default review |
+| --- | --- | --- |
+| `STYLE-COMMENT-001` | Comment ends with `.` or `。` | Off |
+| `STYLE-METHOD-001` | Adjacent method declarations lack exactly one blank line | Off |
+| `STYLE-BRACE-001` | Control-statement body lacks braces | Off |
+| `STYLE-CATCH-001` | Behavior-changing catch lacks a local explanation | Candidate |
+| `STYLE-GUARD-001` | At least three terminating entry guards lack a cluster explanation | Candidate |
+| `STYLE-INTENT-001` | At least 15 effective lines and three control-flow nodes lack a top-level phase comment | Candidate |
 
-Short predicates that compose a useful business or protocol rule must be distinguished from null-safe getters and delegation wrappers by semantic review. The checker does not decide extraction from line count, boolean-operator count, naming prefixes, or reuse count.
+The guard detector permits pure local extraction between guards. JavaDoc, log calls, catch-local and nested comments do not count as top-level stage explanations. The brace detector masks comments, strings, text blocks and the trailing condition of do-while. These are detection limits, not mandatory documentation density or proof that valid Java is wrong.
 
-Initialization entrances and recursive workers require comparison of the complete call path and traversal state. The checker cannot decide whether they should merge, prove root or ancestor-state equivalence, or justify a split from different signatures or recursion alone. Do not add method-count or name-based rules for this decision.
+Selection is additive:
 
-Message rewrites require semantic comparison with the reachable failure conditions, audience, and correction: smoother wording or added brackets do not prove completeness. The checker does not detect omitted state or naming requirements, preserve AND/OR meaning, or distinguish a permitted-scope statement from an actual diagnosis. Do not add keyword, bracket-count, or fixed-message templates for these checks.
+- `--profile personal`: report all six legacy candidates, without blocking by itself. Use only when that style set is wanted
+- `--include-rule RULE_ID`: add one advisory rule; repeatable
+- `--enforce-rule RULE_ID`: enable and enforce one confirmed binding rule; repeatable
+- `--enforce-rule all`: preserve the legacy all-rule gate, including personal punctuation/spacing. This is a compatibility option, not a universal strict mode
 
-Locating a reported failure in source also requires semantic review: inspect a representative message, find its stable reason/template in source or the owning catalog, and trace the failure condition. The checker cannot distinguish a useful error identifier from a generic category or prove that fragments assembled across helpers remain easy to locate. Do not add concatenation-count rules or treat passing message assertions as proof of this lookup.
+For a project requiring braces but permitting JavaDoc periods and two blank lines:
 
-Optional alternative designs do not automatically constitute findings; semantic review must identify an evidenced violation or concrete problem before assigning severity. Guidance metadata validation does not check Git commit existence, ancestry, remote freshness, or infrastructure changes.
+```text
+python check_java_backend_style.py --changed --repo <repo> --enforce-rule STYLE-BRACE-001
+```
 
-The checker detects fixed patterns and does not read repository instructions or formatter configuration. By default every result is `ADVISORY` and exit 0 can include candidates. Inspect the output; zero is not proof of correct Java or complete documentation. Select only rules confirmed by the user or project with repeatable `--enforce-rule RULE_ID`; selected findings are `ENFORCED` and cause exit 1. Other candidates remain visible. Unknown rule IDs are usage errors (exit 2).
+For the user's explicitly chosen punctuation preference without a blocking gate:
 
-For example, a project that requires braces but permits JavaDoc periods can use `--enforce-rule STYLE-BRACE-001`. Do not enforce COMMENT merely to obtain a uniform result. `--enforce-rule all` explicitly restores the previous fail-on-any-finding behavior. Existing scope arguments and rule identifiers are unchanged, but the default exit behavior has changed: existing CI/hooks that intentionally require every rule must add that option. Do not modify hooks without task authorization.
+```text
+python check_java_backend_style.py --include-rule STYLE-COMMENT-001 <file.java>
+```
 
-COMMENT, METHOD, and BRACE are style-policy checks. CATCH, GUARD, and INTENT are structural prompts for semantic review; their thresholds cannot prove that an explanation is needed or useful. Enforce their presence only if that particular mechanical requirement is explicitly binding, not merely because the project asks for readable comments. No flag establishes correctness or assigns P2/P3. Report selected enforcement, actual exit code, candidate count, and reviewed disposition separately.
+The checker does not discover formatter or AGENTS rules. Establish policy first; keep project-compliant code even if an explicitly selected profile reports it. Standard English JavaDoc may use full sentences ending in periods. Collection naming is not an automated rule.
 
-Parameter meaning, object properties versus invocation or traversal context, flag-removal equivalence, and the benefit of nested classes or enums require semantic review. The checker does not count boolean literals to force enums or wrappers, reject all nested types, or establish that a project hint's named API or offline-build assumptions still apply.
+## Evidence Boundary
 
-Repeated decisions, branch concentration, structural-literal meaning, and whether a named boolean improves the whole path require semantic review. The checker does not count repeated conditions or flag every numeric literal; a passing result does not exempt dense ternaries or scattered validation and execution from final review.
+The script detects the six listed patterns and their selected line ranges. It cannot determine intent, business correctness, comment accuracy, method extraction, naming clarity, parameter meaning, logging sufficiency, error contracts, field provenance, lifecycle ownership or whether a new behavior was authorized. Those decisions belong to the relevant semantic references linked from SKILL.md; do not append a new keyword rule or capability disclaimer for every discovered example.
 
-Incremental checkpoints are an implementation workflow, not a checker rule. The read-only checker observes a selected code snapshot and cannot prove that earlier stage handoffs were reviewed during editing.
+Inspect each candidate against the current code, contract and policy. A clear direct conversion or self-explanatory guard may need no prose; a missing explanation that hides a real failure guarantee may matter. The same structural match can therefore be harmless or actionable. Optional alternative designs are not defects. The checker does not assign P2/P3 or prove that planning, stage checks, integration tests, or final readback occurred.
 
-Whole-path readability, the necessity of diagnostic state or exception wrapping, correlation across failure logs, and the distinction between task decisions and durable project hints require semantic review. A passing checker also cannot prove incident causality or behavior hidden behind test mocks. Do not add try-count, variable-count, or log-keyword rules for these decisions.
+Report selected profile/enforcement, candidates actually reviewed, executed tests, and gaps separately. Configuration metadata validation cannot prove Git ancestry or freshness. Tests with mocked boundaries cannot prove real provider behavior; a green style check cannot prove final output or incident causality.
 
-Comment wording, pronoun clarity, useful information, and evidence for claimed reasons or guarantees require semantic review. Do not use a word blacklist or add filler to silence an intent finding. Missing-comment reports are candidates for inspection: preserve required documentation, verify the hidden rule, and explain it concretely; the checker does not prove that a comment is accurate or readable.
+## Exit Codes And Compatibility
 
-Method cohesion, cohesive parameter values, changing snapshots, loop-versus-stream choice, resource ownership, suppressed failures, timeout uncertainty, retry amplification, and idempotency require semantic review. The checker does not enforce method-size or parameter-count limits, extract every literal, require streams, close every `AutoCloseable`, or prescribe retry counts. Source-informed recommendations remain subordinate to current contracts and explicit project rules.
+- `0`: scan completed with no enforced candidates; advisory candidates may exist
+- `1`: at least one candidate matches an explicitly enforced rule
+- `2`: invalid arguments, selected profile/rule, path, Git or environment failure
 
-Separating a database query, remote call, or non-trivial preparation from an enhanced-for source is a semantic readability preference. The checker does not classify methods by name, flag every source call, or prove lazy evaluation and resource-scope equivalence. It adds no automatic rule for this preference; review must distinguish simple accessors and preserve repeated conditions in other loop forms.
+Existing scope flags, rule IDs and enforcement exit semantics remain. The default display set changed: style policies are now opt-in. `--profile personal` restores the former advisory set; `--enforce-rule all` restores the former all-rule gate. Do not silently edit CI/hooks to adopt either.
 
-Restriction provenance and applicability, units and reached-limit outcomes, shared-mechanism versus scenario-policy boundaries, synchronous callback readability, and module/type placement require semantic review. The checker cannot justify a threshold from a constant or test, establish approval from a tentative reply, or infer architecture rules from package names. Do not add number, callback, class-suffix, or directory keyword rules for these decisions.
-
-## Exit Codes
-
-End-to-end field provenance and final assignments, loss of identity/cardinality, concrete absence shapes, comparable units, mixed versions, representation round trips, purpose-specific predicates, hidden output parameters, and exception-boundary changes require semantic review. The checker does not prove them from setters, class names, test counts, or log presence, and does not add keyword rules for these decisions.
-
-- `0`: scan completed without enforced findings; advisory candidates may remain
-- `1`: at least one finding matches an explicitly enforced rule; reports retain file, line, rule and evidence
-- `2`: usage, input, path, Git, or environment error
-
-Excluding every selected Java file produces no findings and must produce a clear message. Run semantic review separately for lifecycle, naming, and comment-quality decisions that are outside deterministic checks.
-
-Behavior-change authorization, shared-policy reach, old/new compatibility, and whether a test edit masks a regression require semantic review. The Python checker does not prove them. Use evidence-and-verification.md and, for final behavior-sensitive acceptance, the available code-change review workflow; no new automatic rule or exit code is introduced.
+An empty changed set or complete exclusion is reported explicitly. With files selected, a no-candidates result only concerns active rules; it is not a general correctness verdict. The tool is read-only. Reuse the project's existing formatter/linter when it already owns mechanical policy, and preserve this tool's changed-scope behavior where useful instead of imposing duplicate style checks.

@@ -1,4 +1,4 @@
-# Java-Dev-Skills
+# Dev-Skills
 
 面向 Java 后端开发的四个 Codex Skills，分别帮助理解业务需求、设计与实现代码、审查实际行为变化、安全协作 Git。可以按任务独立使用，也可以配合使用。
 
@@ -26,7 +26,7 @@
 
 六类能力保留在一个 Java Skill 中，详细规则按需读取。它们不是六个必跑流程，也不代表每项都由脚本自动检查。
 
-已确认的业务契约、正确性和验证真实性必须满足；方法拆分、三元表达式和类型放置需要结合实际权衡；标点、空行、集合后缀等默认偏好服从项目和用户要求。另一种合理写法本身不构成缺陷。
+已确认的业务契约、正确性和验证真实性必须满足；方法拆分、三元表达式和类型放置需要结合实际权衡；标点、空行、大括号和集合后缀作为可选偏好，按项目或用户的明确选择使用。另一种合理写法本身不构成缺陷。
 
 Java Skill 的阶段流程、例子与完整规则索引见 [使用说明](java-code-design-and-development/README.md)。
 
@@ -42,11 +42,17 @@ Java Skill 的阶段流程、例子与完整规则索引见 [使用说明](java-
 
 方案先核实现有能力缺口，再决定是否增加开关、订阅或包装。配置与数据改动用具体案例追到保存、回读及最终消费；需求交接保留本期范围、已批准预留和未接通环节。验证区分实际版本与环境、最终结果与中间产物、业务验收与诊断指标。Java 与 PRD Skill 保留各自规则，代码变更审查负责最终核对，详细规则按需读取。
 
+## 环境与许可
+
+脚本支持 Python 3.10 及以上版本，需要 Git。Windows 示例使用 `py -3`；macOS/Linux 使用 `python3` 并将路径分隔符改为 `/`。维护测试额外安装 `python -m pip install -r requirements-dev.txt`。CI 配置覆盖 Python 3.10/3.14 和 Windows/Linux；本地实际验证版本及未执行环境另行记录，配置存在不表示 CI 已通过。
+
+主仓库由 Rayctl 维护，暂不接受外部贡献。允许下载、安装和使用，不授权重新分发或发布修改版；完整范围见 [使用许可](LICENSE)。这不是开放源代码许可证。使用者可以向 Agent 提供仓库地址，请其读取 README、选择需要的 Skill 并安装。
+
 ## 安装与调用
 
 ```bash
-git clone git@github.com:Rayctl/Java-Dev-Skills.git
-cd Java-Dev-Skills
+git clone https://github.com/Rayctl/Dev-Skills.git
+cd Dev-Skills
 ```
 
 按需选择 Skill，依照各自 README 安装到 `~/.codex/skills`。例如在 PowerShell 中安装 Java Skill：
@@ -64,6 +70,10 @@ Copy-Item -Recurse -Force ".\java-code-design-and-development" "$env:USERPROFILE
 使用 $git-safe-collaboration 核对这次推送的目标和提交
 ```
 
+安装后请 Agent 核验：所选目录存在 `SKILL.md`；显式调用能读取该文件；相关脚本可以运行。Git Skill 保持显式调用模式，若希望编码前自动检查，需要按 [Git 安装说明](git-safe-collaboration/README.md#安装与全局规则) 配置用户级 `AGENTS.md`，再用一次只读检查确认接入，不要把“文件已复制”当作自动触发已生效。安装本身不授权更新业务仓库、修改全局规则或推送。
+
+需要固定版本时，在安装前 `git checkout <commit-sha>`；更新时重新核对版本及本地修改。评测与测试文件留在仓库供维护，不应在普通任务中主动读取。
+
 各 Skill 的 `agents/openai.yaml` 声明调用策略。需要稳定触发时，可在自己的 `AGENTS.md` 配置相应入口和适用范围；详细规则留在 Skill 中，避免多处复制。
 
 ## 本地项目提示
@@ -77,7 +87,7 @@ Java Skill 支持可选的 `.codex/project-guidance.md`，保存稳定的日志�
 - **单元测试**验证脚本的已覆盖行为。
 - **Skill 与语义场景结构校验**验证文件格式和结构，不证明模型做出了正确判断。
 - **语义评测**需要查看实际输出，判断是否符合业务证据和规则，并允许合理替代方案。
-- **Java 样式检查器**默认输出 `ADVISORY` 提示，退出码 `0` 仍可能包含候选项；显式 `--enforce-rule` 命中才阻断。旧全规则门禁可用 `--enforce-rule all`，详见 [检查器说明](java-code-design-and-development/references/checker.md)。
+- **Java 样式检查器**默认仅输出说明覆盖候选，风格规则需显式选择；结果为 `ADVISORY` 提示，退出码 `0` 仍可能包含候选项；显式 `--enforce-rule` 命中才阻断。旧全规则门禁可用 `--enforce-rule all`，详见 [检查器说明](java-code-design-and-development/references/checker.md)。
 
 检查结果应说明实际覆盖范围和缺口。测试数量、干净工作区或一次检查通过，都不能单独证明需求已经正确完成。
 
@@ -86,3 +96,7 @@ Java Skill 支持可选的 `.codex/project-guidance.md`，保存稳定的日志�
 每个 Skill 的 README 面向使用者，`SKILL.md` 是执行入口，`references/` 保存按需读取的权威细则，`scripts/` 和 `tests/` 负责确定性能力，`evals/` 保存语义场景与评测方式（按各 Skill 实际需要提供）。
 
 新增规则先明确问题、适用范围、例外和验证方式；优先归入已有能力并合并重复。个人偏好不提升为通用缺陷，项目特例不扩散为所有 Java 仓库的要求。独立业务目标或明显不同的权限流程，才是考虑新增顶层 Skill 的依据。
+
+## 维护与对照评测
+
+运行 `python scripts/validate_repository.py` 检查结构、引用和仓库说明；完整测试入口见 `.github/workflows/validate.yml`。小规模固定案例、隔离运行方法与结果限制见 [对照评测](evals/smoke/README.md)。保留已有案例库，不用案例数量代替真实执行记录。

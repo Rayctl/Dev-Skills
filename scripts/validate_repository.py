@@ -1,0 +1,159 @@
+"""Validate repository assets, not model behavior or business correctness."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote, urlsplit
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = (
+    "java-code-design-and-development", "git-safe-collaboration",
+    "code-change-review", "prd-business-understanding",
+)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def local_file(root, relative):
+    require(not Path(relative).is_absolute() and ".." not in Path(relative).parts,
+            "Input path must be relative: " + relative)
+    path = (root / relative).resolve()
+    require(path.is_relative_to(root.resolve()) and path.is_file(),
+            "Missing or out-of-root input: " + relative)
+    return path
+
+
+def validate_skill(folder):
+    text = (folder / "SKILL.md").read_text(encoding="utf-8")
+    match = re.match(r"^---\n(.*?)\n---(?:\n|$)", text, re.S)
+    require(match is not None, str(folder) + ": missing frontmatter")
+    data = yaml.safe_load(match.group(1))
+    require(isinstance(data, dict), str(folder) + ": frontmatter must be a mapping")
+    require(not set(data) - {"name", "description", "license", "allowed-tools", "metadata"},
+            str(folder) + ": unsupported frontmatter key")
+    name = data.get("name")
+    require(isinstance(name, str) and name == folder.name and len(name) <= 64
+            and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name),
+            str(folder) + ": invalid name")
+    description = data.get("description")
+    require(isinstance(description, str) and 0 < len(description.strip()) <= 1024
+            and "<" not in description and ">" not in description,
+            str(folder) + ": invalid description")
+    ui = yaml.safe_load((folder / "agents/openai.yaml").read_text(encoding="utf-8"))
+    require(isinstance(ui, dict) and isinstance(ui.get("interface"), dict),
+            str(folder) + ": missing UI interface")
+    for key in ("display_name", "short_description", "default_prompt"):
+        require(isinstance(ui["interface"].get(key), str) and ui["interface"][key].strip(),
+                str(folder) + ": invalid UI " + key)
+    require("$" + name in ui["interface"]["default_prompt"], str(folder) + ": invocation mismatch")
+    policy = ui.get("policy", {}).get("allow_implicit_invocation")
+    require(isinstance(policy, bool) and policy == (name != "git-safe-collaboration"),
+            str(folder) + ": unexpected invocation policy")
+    if name == "java-code-design-and-development":
+        require(len(text.encode("utf-8")) <= 9000, "Java entry exceeds 9000 UTF-8 bytes")
+
+
+def validate_links(path, root):
+    # Ordinary Markdown links only. Code examples and URL fragments are not files.
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"(?ms)^\s*(```|~~~).*?^\s*\1\s*$", "", text)
+    for match in re.finditer(r"\[[^\]\n]*\]\((<[^>]+>|[^\s)]+)(?:\s+\"[^\"]*\")?\)", text):
+        target = match.group(1).strip("<>")
+        parts = urlsplit(target)
+        if parts.scheme or parts.netloc or not parts.path:
+            continue
+        linked = (path.parent / unquote(parts.path)).resolve()
+        require(linked.is_relative_to(root.resolve()) and linked.exists(),
+                str(path.relative_to(root)) + ": broken local link: " + target)
+
+
+def validate_cases(path, input_root, rubric_path=None):
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    require(payload.get("schema_version") == 1, str(path) + ": unsupported case schema")
+    cases = payload.get("cases")
+    require(isinstance(cases, list) and cases, str(path) + ": no cases")
+    ids = set()
+    for case in cases:
+        identity = case.get("id")
+        require(isinstance(identity, str) and identity and identity not in ids, "Invalid or duplicate case ID")
+        ids.add(identity)
+        require(isinstance(case.get("prompt"), str) and case["prompt"].strip(), identity + ": missing prompt")
+        files = case.get("input_files")
+        require(isinstance(files, list) and files, identity + ": missing input files")
+        for relative in files:
+            require(isinstance(relative, str), identity + ": invalid path")
+            local_file(input_root, relative)
+        if rubric_path:
+            require(case.get("skill") in SKILLS, identity + ": unknown skill")
+    if rubric_path:
+        rubric = json.loads(rubric_path.read_text(encoding="utf-8"))
+        require(set(rubric) == ids, "Rubric and case IDs differ")
+        for identity, assertions in rubric.items():
+            for key in ("required", "forbidden"):
+                values = assertions.get(key)
+                require(isinstance(values, list) and values
+                        and all(isinstance(v, str) and v.strip() for v in values),
+                        identity + ": invalid rubric " + key)
+    return len(cases)
+
+
+def validate_transcripts(report_path):
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    for run in report["runs"]:
+        path = local_file(report_path.parent, run["output"])
+        raw = path.read_bytes()
+        require(b"\r\r\n" not in raw, str(path) + ": duplicated CRLF")
+        canonical = raw.decode("utf-8").replace("\r\n", "\n").encode("utf-8")
+        require(not canonical.endswith(b"\n\n"), str(path) + ": extra blank lines at EOF")
+        require(hashlib.sha256(canonical).hexdigest() == run["exported_response_sha256"],
+                str(path) + ": transcript hash mismatch")
+
+
+def validate_repository(root):
+    for name in SKILLS:
+        validate_skill(root / name)
+    docs = [root / "README.md"]
+    # Model transcripts are evidence data; validate the surrounding authored docs.
+    docs.extend(path for path in (root / "evals/smoke").rglob("*.md")
+                if "outputs" not in path.relative_to(root / "evals/smoke").parts)
+    for name in SKILLS:
+        docs.extend((root / name).rglob("*.md"))
+    for path in docs:
+        validate_links(path, root)
+    for path in [root / "README.md"] + [root / name / "README.md" for name in SKILLS]:
+        text = path.read_text(encoding="utf-8")
+        require("github.com:Rayctl/Java-Dev-Skills" not in text
+                and "github.com/Rayctl/Java-Dev-Skills" not in text,
+                str(path) + ": obsolete clone URL")
+    review_count = validate_cases(root / "code-change-review/evals/cases.json", root / "code-change-review/evals")
+    smoke_count = validate_cases(root / "evals/smoke/cases.json", root, root / "evals/smoke/rubric.json")
+    for report in (root / "evals/smoke/results").rglob("results.json"):
+        validate_transcripts(report)
+    for name in ("java-code-design-and-development", "prd-business-understanding"):
+        subprocess.run([sys.executable, "-B", str(root / name / "scripts/validate_semantic_evals.py")], check=True)
+    print(json.dumps({"status": "VALID", "skills": len(SKILLS), "review_cases": review_count,
+                      "smoke_cases": smoke_count, "model_behavior_tested": False}))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    try:
+        validate_repository(args.root.resolve())
+    except (ValueError, OSError, yaml.YAMLError, subprocess.CalledProcessError) as error:
+        print("INVALID: " + str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

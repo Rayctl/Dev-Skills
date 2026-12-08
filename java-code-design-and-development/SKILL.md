@@ -30,9 +30,9 @@ PRD discovery, Git operations, and release/approval execution retain their workf
 
 - **Requirements:** uphold accepted contracts, correctness, ownership, diagnostics, and truthful verification. Findings need evidence and impact.
 - **Judgment:** compare methods, comments, names, types, and flow in context. Valid designs may remain; requested improvements are not proof of defects.
-- **Preferences:** absent stronger project/user rules, prefer comments without Chinese/English full stops, one blank line between methods, braced control bodies, helpful List/Set/Map suffixes, familiar precise words, readable value choices, and wrapping within project limits. Project formatter, AGENTS.md, formal docs, and user choices prevail. Optional preferences are suggestions; applicable style violations are at most P3.
+- **Preferences:** follow project/user formatting and naming choices. Sentence punctuation, method spacing, braces, and collection suffixes are optional style policies, not universal defects. Preserve readable existing style when no policy decides. The personal checker profile is opt-in. Applicable style violations are at most P3; another valid style is not a finding.
 
-The checker detects patterns, not rule authority or business correctness. Use advisory mode by default, inspect every candidate, and enforce only explicitly binding mechanical rules; read checker.md before selecting enforcement. Exit 0 may include advisory candidates.
+The checker detects patterns, not rule authority or business correctness. Default to review candidates only; style rules require explicit selection. Inspect candidates and enforce only binding mechanical rules; read checker.md before changing profiles/enforcement. Exit 0 may include advisory candidates.
 
 ## Apply Across The Task
 
