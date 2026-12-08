@@ -176,15 +176,19 @@ class GitSafeCollaborationTests(unittest.TestCase):
         self.assert_readonly("verify-push", status, code, "--remote", "origin", "--branch", branch)
 
     def test_check_current_is_read_only_and_supports_spaces(self) -> None:
-        before = self.git_metadata_snapshot()
+        aliased_worktree = self.worktree / ".." / self.worktree.name
+        for repository in (self.worktree, aliased_worktree):
+            with self.subTest(repository=str(repository)):
+                before = self.git_metadata_snapshot()
 
-        result = self.run_tool("check")
+                result = self.run_tool("check", repository)
 
-        self.assertEqual(0, result.returncode, result.stderr)
-        self.assertIn("STATUS CURRENT", result.stdout)
-        self.assertIn(str(self.worktree), result.stdout)
-        self.assertEqual(before, self.git_metadata_snapshot())
-        self.assertEqual("", self.git(self.worktree, "status", "--porcelain").stdout)
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertIn("STATUS CURRENT", result.stdout)
+                # Repository diagnostics use the resolved path, not its input alias.
+                self.assertIn(str(self.worktree.resolve()), result.stdout)
+                self.assertEqual(before, self.git_metadata_snapshot())
+                self.assertEqual("", self.git(self.worktree, "status", "--porcelain").stdout)
 
     def test_check_allows_local_branch_ahead_of_remote(self) -> None:
         self.commit_local_change("local ahead\n")
