@@ -1,11 +1,11 @@
 ---
 name: java-code-design-and-development
-description: Plan, analyze, implement, or review specific Java backend code with scoped quality checks and progressive references
+description: 规划、分析、实现或审查具体 Java 后端代码，按任务范围检查质量并按需读取细则。
 ---
 
 # Java 代码设计与开发
 
-One entry for scoped Java backend production/test code and proposed implementations. Six concerns share one workflow with selective references. Generic Java questions and unrelated document work do not trigger it.
+For scoped Java backend production/test code and proposed implementations. Generic Java questions and unrelated document work do not trigger it.
 
 ## Scope And Authority
 
@@ -40,7 +40,7 @@ Infer the mode from the request. Read task-modes.md for planning/analysis, uncle
 
 Before Java edits, inspect context and load all matching references. Simple edits need precheck/final checks; multi-stage, I/O, state, error, diagnostic, transaction, async, retry, or lifecycle changes need stage checkpoints under evidence-and-verification.md. Recompute scope/routes as concerns appear; refresh affected conclusions, preserving accepted intent.
 
-Before behavior-sensitive edits, separate approved changes from behavior to preserve. Check new shared conditions against unaffected callers; see evidence-and-verification.md. After the last mutating tool, reread methods/diff, run the checker and relevant tests, and report differences and gaps. For behavior-sensitive acceptance, use available `$code-change-review` or its project equivalent under task-modes.md; simple edits stay local. Read-only checks stay focused.
+For behavior-sensitive work, check required versus actual changes, decision evidence, and whether verification challenges implementation assumptions; see evidence-and-verification.md. Recheck at stage boundaries; after the last mutating tool reread methods/diff, check affected callers, and run relevant tests/checker. Acceptance uses available `$code-change-review` or a project equivalent under task-modes.md. Simple/read-only work stays focused; no mandatory report template.
 
 Structure advice creates no findings. Explain material new structures for real variation; obtain a choice unless already selected. Reuse existing extensions; pure review skips this advisory.
 
@@ -52,7 +52,7 @@ In confirmed worktrees, read project-guidance.md for relevant facility/style hin
 
 ## Reference Routing
 
-Read complete relevant sections before decisions/edits. References own details; skip unrelated concerns:
+Read complete relevant sections before decisions/edits; skip unrelated concerns:
 
 - [task-modes.md](references/task-modes.md): task boundaries and lifecycle handoffs as above
 - [evidence-and-verification.md](references/evidence-and-verification.md): existing behavior, related fields, new restrictions/defaults, diagnostics, quality evidence, acceptance, or file-rewriting tools

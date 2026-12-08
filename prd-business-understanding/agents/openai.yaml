@@ -1,7 +1,7 @@
 interface:
   display_name: "PRD 业务理解与协作"
-  short_description: "在PRD规划与实现中核验关键业务事实并解释改动依据"
-  default_prompt: "Use $prd-business-understanding to plan or implement this PRD-driven requirement."
+  short_description: "在 PRD 规划与开发中核验业务事实，解释代码改动与需求的关系"
+  default_prompt: "使用 $prd-business-understanding 规划或实现这项基于 PRD 的需求。"
 
 policy:
   allow_implicit_invocation: true

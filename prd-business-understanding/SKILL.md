@@ -1,6 +1,6 @@
 ---
 name: prd-business-understanding
-description: Help users understand and verify business behavior for PRD-driven planning and development; separate product intent from current facts, proposed solutions, and confirmed decisions.
+description: 辅助理解和核验 PRD 驱动的规划与开发中的业务行为，区分产品意图、当前事实、候选方案和已确认决定。
 ---
 
 # PRD 业务理解与协作

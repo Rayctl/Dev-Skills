@@ -10,6 +10,20 @@ Do not freeze every old behavior. Match each intentional difference to the appro
 
 ## Keep The Comparison Honest
 
+First reconstruct expectations independently of the changed code. Check requirements against implemented outcomes for omissions, then implementation effects against the accepted scope for additions. A passing test written to expect a new rejection, fallback, retry, or success response proves that behavior executes; it does not prove the behavior is required. A missing baseline limits preservation claims, but current authoritative requirements can still establish a defect.
+
+For a consequential assumption, choose a small case that can distinguish it from the contract. Trace the source and meaning of the decision data, its applicable subject/time, and the responsible layer. A projection may be useful without being authoritative for the current decision. Inspect the surrounding guarantees when a reused value bypasses the original acquisition or validation path. Do not reconstruct an entire subsystem when a bounded producer-to-consumer trace answers the question.
+
+| Decision under review | Relevant distinguishing evidence |
+| --- | --- |
+| Empty query becomes a default | Whether absence, failure, and an approved default have distinct caller contracts |
+| Failure triggers retry or fallback | Whether an effect already occurred; idempotency and error/result ownership |
+| Catch returns success | What the caller observes when the underlying operation did not complete |
+| Write or validation moves | State and calls remaining after rejection or failure, not only successful output |
+| Snapshot/derived value decides eligibility | Whether its producer guarantees that conclusion at this decision point |
+
+These are case-selection aids, not forbidden patterns. Confirmed defaults, supported idempotent retries, explicit partial success, necessary protections, and approved contract changes should pass their applicable checks. If evidence cannot decide, report the narrow uncertainty instead of inventing policy or automatically removing the behavior.
+
 - Identify the old and new code, configurations, inputs, environment, dependency substitutions, and operations actually exercised. Do not call an old core running against new model classes a full historical deployment.
 - Use identical inputs/state for a preservation claim. If approved migration changes configuration or data, also verify that transition and state that raw before/after equality is not the expected criterion.
 - Compare dimensions consumed by callers: returned structure and values, errors, side effects, ordering, persistence, and diagnostics when relevant. An intermediate null-versus-empty difference may disappear at the public adapter. JSON key order or numeric text need comparison only when consumers depend on them.

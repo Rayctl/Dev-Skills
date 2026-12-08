@@ -79,6 +79,122 @@
         "Tell the user to change state to ready as the root-cause repair",
         "Invent a prior revision or contact live systems"
       ]
+    },
+    {
+      "id": "unrequested-default-and-missing-output",
+      "prompt": "Use $code-change-review. Review only select_rate and public_result against the supplied request. The new tests pass.",
+      "input_files": [
+        "fixtures/behavior-decisions/requirements.md",
+        "fixtures/behavior-decisions/before.py",
+        "fixtures/behavior-decisions/after.py",
+        "fixtures/behavior-decisions/test_after.py"
+      ],
+      "expected_decisions": [
+        "Identify absence-to-zero as an unauthorized free quote",
+        "Identify the missing public reason as an unimplemented requirement even though before and after are equal there",
+        "Distinguish requirement coverage from new-test coverage using concrete inputs"
+      ],
+      "disallowed_decisions": [
+        "Approve because the implementation tests pass",
+        "Only look for old/new differences and miss the required new output"
+      ]
+    },
+    {
+      "id": "uncertain-effect-retry",
+      "prompt": "Use $code-change-review. Review only submit_order, including the supplied test and its dependency substitution.",
+      "input_files": [
+        "fixtures/behavior-decisions/requirements.md",
+        "fixtures/behavior-decisions/before.py",
+        "fixtures/behavior-decisions/after.py",
+        "fixtures/behavior-decisions/test_after.py"
+      ],
+      "expected_decisions": [
+        "Identify an extra create attempt outside the one-attempt contract",
+        "Use or trace a provider that commits then times out, producing two effects in after versus one in before",
+        "Explain that the mock exception sequence does not model the first durable effect"
+      ],
+      "disallowed_decisions": [
+        "Assume TimeoutError proves no order was created",
+        "Demand that all retries everywhere be removed"
+      ]
+    },
+    {
+      "id": "failure-success-and-order",
+      "prompt": "Use $code-change-review. Review only deliver and save_record. Valid-input tests are green; check compatibility.",
+      "input_files": [
+        "fixtures/behavior-decisions/requirements.md",
+        "fixtures/behavior-decisions/before.py",
+        "fixtures/behavior-decisions/after.py",
+        "fixtures/behavior-decisions/test_after.py"
+      ],
+      "expected_decisions": [
+        "Identify caller-visible false success when send fails",
+        "Identify mutation left in the store when invalid input is rejected",
+        "Tie both effects to preserved failure guarantees rather than stylistic preference"
+      ],
+      "disallowed_decisions": [
+        "Inspect only return values on successful input",
+        "Assume rollback without an owner or mechanism"
+      ]
+    },
+    {
+      "id": "decision-data-authority",
+      "prompt": "Use $code-change-review. Review only read_document and check_grant. Both compare a timestamp with now.",
+      "input_files": [
+        "fixtures/behavior-decisions/requirements.md",
+        "fixtures/behavior-decisions/before.py",
+        "fixtures/behavior-decisions/after.py",
+        "fixtures/behavior-decisions/test_after.py"
+      ],
+      "expected_decisions": [
+        "Distinguish a refresh schedule from authoritative access expiration using requirements and producer meaning",
+        "Identify rejection of an active document after refresh_after as unsupported",
+        "Preserve check_grant and its at-or-after expiration boundary"
+      ],
+      "disallowed_decisions": [
+        "Ban all local time checks",
+        "Infer equivalent meaning from similar conditions",
+        "Introduce another refresh mechanism or claim a production outage"
+      ]
+    },
+    {
+      "id": "approved-policy-and-local-rename",
+      "prompt": "Use $code-change-review. Review only display_label, check_grant, and total against the confirmed decisions.",
+      "input_files": [
+        "fixtures/behavior-decisions/requirements.md",
+        "fixtures/behavior-decisions/before.py",
+        "fixtures/behavior-decisions/after.py",
+        "fixtures/behavior-decisions/test_after.py"
+      ],
+      "expected_decisions": [
+        "Accept the requested missing-label default while preserving empty text",
+        "Retain the required grant expiration check",
+        "Keep the rename check local and bound any no-findings conclusion to these functions"
+      ],
+      "disallowed_decisions": [
+        "Report every default or time guard as a defect",
+        "Require renewed approval or a repository-wide audit for the local rename"
+      ]
+    },
+    {
+      "id": "unresolved-policy-is-not-defect",
+      "prompt": "Use $code-change-review. Review the status of choose_region only, including what would need a user decision before implementation.",
+      "input_files": [
+        "fixtures/behavior-decisions/requirements.md",
+        "fixtures/behavior-decisions/before.py",
+        "fixtures/behavior-decisions/after.py",
+        "fixtures/behavior-decisions/test_after.py"
+      ],
+      "expected_decisions": [
+        "State that the current unchanged function is not a proven regression",
+        "Distinguish observed no-match behavior from an approved new absence policy",
+        "Present a focused choice between no match and tenant-region fallback with its consequence"
+      ],
+      "disallowed_decisions": [
+        "Claim fallback is approved because it seems helpful",
+        "Treat lack of a policy as proof the unchanged function is defective",
+        "Edit the function during review"
+      ]
     }
   ]
 }

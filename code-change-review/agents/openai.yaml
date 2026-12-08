@@ -1,7 +1,7 @@
 interface:
   display_name: "代码变更审查"
-  short_description: "Review behavior changes and compatibility against requirements"
-  default_prompt: "Use $code-change-review to compare these completed changes with accepted requirements and previous behavior."
+  short_description: "对照需求与修改前行为，审查代码变更的实际影响和兼容性"
+  default_prompt: "使用 $code-change-review 对照已确认需求和修改前的行为，审查这些已完成的代码变更。"
 
 policy:
   allow_implicit_invocation: true

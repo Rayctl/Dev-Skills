@@ -1,6 +1,6 @@
 ---
 name: code-change-review
-description: Review completed code changes against accepted requirements and previous behavior, with focused regression and compatibility evidence.
+description: 对照已确认需求和修改前的行为，审查已完成的代码变更，核查回归、兼容性及验证证据。
 ---
 
 # 代码变更审查
@@ -19,7 +19,7 @@ Requirements define intended behavior; old source/tests establish observed behav
 
 ## Check The Actual Change
 
-Read the final diff and enough callers, consumers, configuration, and tests to trace its effects. Independently compare actual effects with requirements, including changes omitted from the summary. Prioritize shared paths, filters, early returns, required fields, defaults, type/shape conversion, validation, exception handling, ordering, side effects, and altered tests. A changed condition can affect callers outside the named feature; inspect them as context without expanding into unrelated cleanup.
+Read the final diff and enough callers, consumers, configuration, and tests to trace its effects. Compare in both directions: requirements to final behavior for missing work, and actual code effects to their authority for unrequested changes. Include effects omitted from the implementer's summary or labeled cleanup, reuse, or defensive coding. Prioritize shared paths, filters, early returns, defaults, conversion, validation, errors, retries, ordering, side effects, and altered tests. Inspect affected callers as context without expanding into unrelated cleanup. New paths also have contracts; missing old code is not permission to invent behavior.
 
 For each material difference determine:
 
@@ -28,6 +28,8 @@ For each material difference determine:
 - whether the accepted requirement covers that difference and its reach
 - which evidence verifies it, or which important gap remains
 
+For values that decide behavior, inspect what the producer establishes, for which subject and time, and whether the conclusion follows. Names, snapshots, derived hints, copied fields, and assertions are clues, not proof of authority. Check surrounding guarantees when a helper or value is reused. Do not presume every local check is wrong or require all decisions to move downstream. Report a defect only with a supported contract/impact; unresolved authority is a bounded risk or question.
+
 Use a compact note or table when useful; no mandatory document set. Do not infer permission from phrases such as "validate configuration", "use the current schema", "clean up", or "all tests pass" when the specific rejection, omission, or failure policy remains undecided. Sharing a mechanism does not make one caller's policy valid for every caller.
 
 Trace relevant editable configuration through unchanged-content save, reload, disable/re-enable, and execution to the final consumer. A runtime success can coexist with a broken save path; successful compilation can silently omit an enabled rule. Distinguish requiredness, selection, field availability, and rule enablement by their actual owners. Follow only operations exposed by the change.
@@ -35,6 +37,8 @@ Trace relevant editable configuration through unchanged-content save, reload, di
 ## Challenge The Verification
 
 Derive expectations from accepted outcomes and representative old behavior before relying on new assertions. Inspect removed or weakened assertions, changed fixtures, exclusions, and mocks. A failed old test may expose a regression, an authorized change, or an inaccurate fixture; identify which with evidence before accepting the test edit. In a review, report the issue rather than rewriting the test.
+
+For consequential decisions, seek relevant counterexamples that could disprove the implementation's premise, not just exercise its branch. Check whether the tests would detect the plausible mistake and which guarantees mocks bypass. Examples include a substituted result after an empty read, a duplicate effect after a timed-out write, or a successful response after a swallowed failure. Read behavior-comparison.md for choosing cases. Do not impose exhaustive matrices or mutation testing; focused execution or an explicitly unexecuted trace may suffice. Keep approved changes and justified safeguards as positive controls against over-reporting.
 
 For material compatibility changes, compare a concrete old-supported case and an authorized new case. Use isolated before/after execution where practical; otherwise give a bounded code trace and label it unexecuted. Read [references/behavior-comparison.md](references/behavior-comparison.md) when choosing a differential replay, investigating a regression, or evaluating disputed differences. Run only checks that answer a relevant question. Reuse valid test results tied to the reviewed snapshot, but check what actually executed and what dependencies were mocked.
 

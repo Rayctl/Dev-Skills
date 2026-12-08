@@ -1,7 +1,7 @@
 interface:
   display_name: "Java 代码设计与开发"
-  short_description: "Plan, analyze, implement, or review Java backend code"
-  default_prompt: "Use $java-code-design-and-development to plan, analyze, implement, or review the Java backend code currently in scope."
+  short_description: "辅助规划、分析、实现和审查 Java 后端代码，检查行为与质量"
+  default_prompt: "使用 $java-code-design-and-development 规划、分析、实现或审查当前任务范围内的 Java 后端代码。"
 
 policy:
   allow_implicit_invocation: true

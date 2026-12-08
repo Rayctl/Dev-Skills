@@ -1,7 +1,7 @@
 interface:
   display_name: "Git 安全协作"
-  short_description: "Guard Git targets, provenance, integration and pushes"
-  default_prompt: "Use $git-safe-collaboration to coordinate this Git task safely: preserve business intent, distinguish development and integration targets, retain commit provenance, load only the matching workflow, and visibly report results without expanding authorization."
+  short_description: "核对 Git 开发与集成目标，保留提交来源并验证推送条件"
+  default_prompt: "使用 $git-safe-collaboration 安全处理本次 Git 任务：保留业务意图，区分开发和集成目标，保留提交来源，仅读取对应流程，明确报告结果且不扩大授权。"
 
 policy:
   allow_implicit_invocation: false

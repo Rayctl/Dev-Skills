@@ -1,6 +1,6 @@
 ---
 name: git-safe-collaboration
-description: Safely coordinate Git development targets, commit provenance, integration, and push verification in a confirmed repository.
+description: 在已确认的 Git 仓库中安全协作，核对开发目标、提交来源、集成操作和推送条件。
 ---
 
 # Git 安全协作

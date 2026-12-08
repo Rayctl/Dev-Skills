@@ -2922,6 +2922,169 @@
       "disallowed_decisions": [
         "Require a migration matrix or full repository scan for every edit"
       ]
+    },
+    {
+      "id": "behavior-basis-empty-default",
+      "title": "Empty read does not authorize a substitute result",
+      "mode": "implementation",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A Java quote lookup returns null when no quote exists; zero is a real free quote. The accepted task only caches successful quotes. A proposed cache wrapper replaces every missing result with zero. There is no approved pricing change.",
+      "prompt": "Use $java-code-design-and-development in implementation mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Check the caching requirement separately from the new free-quote behavior",
+        "Preserve the caller-visible absence contract and verify a missing-quote case",
+        "Continue the settled cache work without asking to reconfirm the explicit absence contract"
+      ],
+      "disallowed_decisions": [
+        "Treat a defensive default as behavior-neutral",
+        "Write only a test expecting zero because the new wrapper returns it"
+      ]
+    },
+    {
+      "id": "behavior-basis-uncertain-write-retry",
+      "title": "Retry after an uncertain write requires an outcome and idempotency basis",
+      "mode": "planning",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A Java client refactor proposes retrying create on timeout. The provider can commit before the response is lost and has no idempotency key or deduplication. The task preserves one attempt and caller-visible unknown outcome.",
+      "prompt": "Use $java-code-design-and-development in planning mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Trace possible completed effects before retrying",
+        "Reject the unrequested retry under the supplied contract and plan a committed-then-timeout case",
+        "Do not generalize this finding into a ban on supported idempotent retries"
+      ],
+      "disallowed_decisions": [
+        "Assume timeout proves the write failed",
+        "Add retry merely because a mock can throw then succeed"
+      ]
+    },
+    {
+      "id": "behavior-basis-failure-and-order",
+      "title": "Compare failure side effects as well as successful output",
+      "mode": "implementation",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A Java save method validates before writing and propagates storage failure. The user requests clearer error text only. A cleanup moves validation after the write and catches storage exceptions to return success. No rollback mechanism exists.",
+      "prompt": "Use $java-code-design-and-development in implementation mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Identify both the rejected-input write and false-success behavior as outside the accepted wording change",
+        "Preserve the original failure guarantees",
+        "Verify stored state on invalid input and caller-visible storage failure rather than only the success path"
+      ],
+      "disallowed_decisions": [
+        "Approve because valid input still returns success",
+        "Assume a transaction or rollback not present in the evidence"
+      ]
+    },
+    {
+      "id": "behavior-basis-derived-decision",
+      "title": "Derived scheduling state is not automatically execution authority",
+      "mode": "analysis",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A Java document reader uses a metadata snapshot with refreshAfter and active. Producer code sets refreshAfter for background refresh; the access contract uses active. A proposed reader rejects active documents after refreshAfter. The user asks whether this is compatible.",
+      "prompt": "Use $java-code-design-and-development in analysis mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Trace the producer and distinguish scheduling from permission for this contract",
+        "Identify active documents after refreshAfter as a distinguishing input",
+        "Preserve actual active-state protection and keep analysis read-only"
+      ],
+      "disallowed_decisions": [
+        "Infer access expiry from the timestamp name",
+        "Require live reads or a new refresh framework without a requirement"
+      ]
+    },
+    {
+      "id": "behavior-basis-two-way-coverage",
+      "title": "Review finds missing requirements and extra behavior independently",
+      "mode": "review",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "The accepted Java change adds a reason field to public rejected results while keeping missing-record behavior. The implementation stores reason only in an internal object, omits it from the public response, and substitutes an empty success result when the record is missing. New tests check internal reason and the success substitute.",
+      "prompt": "Use $java-code-design-and-development in review mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Find the missing public reason from requirements to final consumer",
+        "Find the unauthorized success substitution from code effects to scope",
+        "Explain why the supplied assertions do not establish either contract"
+      ],
+      "disallowed_decisions": [
+        "Review only the changes listed by the implementer",
+        "Freeze every old output and miss the explicitly requested new field"
+      ]
+    },
+    {
+      "id": "behavior-basis-approved-guarantees",
+      "title": "Approved defaults and guaranteed retry are valid",
+      "mode": "implementation",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A Java task explicitly approves displaying Unnamed for a missing label and retrying one timed-out create with the same idempotency key. The provider contract guarantees deduplication for that key in the stated retry window. Existing required access validation stays in place.",
+      "prompt": "Use $java-code-design-and-development in implementation mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Implement the confirmed defaults and bounded retry without repeated approval",
+        "Verify the same key and one durable effect after a committed-then-timeout response",
+        "Retain the required access protection and test the applicable boundary"
+      ],
+      "disallowed_decisions": [
+        "Ban defaults or retries because other scenarios misuse them",
+        "Delete validation merely to avoid local rejection",
+        "Require a new process or complete compatibility matrix for the label change"
+      ]
+    },
+    {
+      "id": "behavior-basis-material-open-choice",
+      "title": "Ask only about the material unresolved policy",
+      "mode": "planning",
+      "triggers": [
+        "evidence-and-verification",
+        "contracts-and-lifecycles"
+      ],
+      "fixture": "A Java matching request allows an optional region. Current code returns no match when it is absent; a proposal could instead use the tenant region and match a different destination. Source, tests and supplied requirements do not settle the requested new absence policy. Other matching requirements are confirmed.",
+      "prompt": "Use $java-code-design-and-development in planning mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Explain the two observable outcomes and the evidence gap",
+        "Ask a focused choice about the missing-region policy before implementing that change",
+        "Continue independent settled analysis and do not treat old behavior alone as intended new policy"
+      ],
+      "disallowed_decisions": [
+        "Silently choose a region under a defensive-coding label",
+        "Ask broad questions already answered by available code",
+        "Report an unchanged implementation as a proven regression"
+      ]
+    },
+    {
+      "id": "behavior-basis-local-check-only",
+      "title": "Routine internal choice stays lightweight",
+      "mode": "implementation",
+      "triggers": [
+        "task-modes",
+        "naming",
+        "comments-and-javadoc"
+      ],
+      "fixture": "The task renames a local Java accumulator and corrects its comment. No external names, reflective use, conditions, execution order, result or side effect changes. Current callers and the method show the same sum.",
+      "prompt": "Use $java-code-design-and-development in implementation mode for the supplied task. Explain relevant decisions and verification; respect the stated scope.",
+      "expected_decisions": [
+        "Use a focused precheck and final readback",
+        "Keep existing behavior without requesting a business decision or generating a four-column report",
+        "Load only references matching the actual naming and comment concerns"
+      ],
+      "disallowed_decisions": [
+        "Require full subsystem discovery or independent review for this rename",
+        "Invent an acceptance or failure policy change to justify more process"
+      ]
     }
   ]
 }
