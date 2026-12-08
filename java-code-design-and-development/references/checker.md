@@ -70,6 +70,8 @@ Report selected profile/enforcement, candidates actually reviewed, executed test
 
 ## Exit Codes And Compatibility
 
+The command-line entry point writes both stdout and stderr as UTF-8, including redirected output. Decode captured output as UTF-8; diagnostics can contain Unicode source text and paths independently of the host code page. Importing the module does not reconfigure the caller's streams.
+
 - `0`: scan completed with no enforced candidates; advisory candidates may exist
 - `1`: at least one candidate matches an explicitly enforced rule
 - `2`: invalid arguments, selected profile/rule, path, Git or environment failure

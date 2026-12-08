@@ -102,6 +102,8 @@ Python 检查器支持六类固定模式（默认只启用后三种说明候选�
 
 默认 `--profile review` 只报告 catch、guard 和复杂方法的说明候选，不检查句号、方法空行或大括号。`--profile personal` 显式开启全部原有风格候选，`--include-rule RULE_ID` 单独加入某项提示。候选为 `ADVISORY`；退出码 `0` 仍可能有候选项。仅显式选择的规则命中才返回 `1`，参数、输入或环境错误返回 `2`。`--enforce-rule RULE_ID` 会启用并阻断该规则；`--enforce-rule all` 仅用于明确采用全部旧规则的兼容门禁，不是通用的严格模式。不要为消除提示改写符合项目规范的代码。
 
+检查器命令行的标准输出、错误输出统一使用 UTF-8，包括重定向到文件或管道时；捕获输出的工具也应按 UTF-8 解码，避免 Windows 默认编码无法显示中文路径、注释或特殊字符。
+
 ```powershell
 # 当前暂存、未暂存和未跟踪 Java 变更
 py -3 ".\java-code-design-and-development\scripts\check_java_backend_style.py" --changed --repo "C:\path\to\repo"

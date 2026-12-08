@@ -1398,4 +1398,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Diagnostics include source text and paths; redirected Windows streams may
+    # otherwise use a legacy code page that cannot represent those characters.
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

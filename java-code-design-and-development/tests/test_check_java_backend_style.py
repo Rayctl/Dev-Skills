@@ -1,5 +1,6 @@
 import io
 import importlib.util
+import os
 import subprocess
 import sys
 import tempfile
@@ -61,6 +62,46 @@ class CheckerTestCase(unittest.TestCase):
         self.git(repo, "config", "user.email", "checker@example.test")
         self.git(repo, "config", "user.name", "Checker Tests")
         return temporary, repo
+
+
+class OutputEncodingTests(CheckerTestCase):
+    def run_with_legacy_output(self, encoding, *arguments):
+        environment = dict(os.environ)
+        environment.update(PYTHONUTF8="0", PYTHONIOENCODING=encoding)
+        return subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), *map(str, arguments)],
+            env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            check=False,
+        )
+
+    def test_unicode_findings_keep_utf8_output_and_advisory_or_enforced_exit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self.write(temporary, "订单😀.java", "class Demo { // 保留来源😀。\n}\n")
+            before = path.read_bytes()
+            for encoding in ("cp1252", "ascii", "gbk"):
+                for option, code, label in (("--include-rule", 0, "ADVISORY"),
+                                            ("--enforce-rule", 1, "ENFORCED")):
+                    with self.subTest(encoding=encoding, option=option):
+                        result = self.run_with_legacy_output(encoding, option, "STYLE-COMMENT-001", path)
+                        self.assertEqual(code, result.returncode, result.stderr)
+                        stdout = result.stdout.decode("utf-8")
+                        stderr = result.stderr.decode("utf-8")
+                        self.assertIn(str(path.resolve()), stdout)
+                        self.assertIn("保留来源😀。", stdout)
+                        self.assertIn("[" + label + "]", stdout)
+                        self.assertIn("Found 1 candidate(s)", stderr)
+            self.assertEqual(before, path.read_bytes())
+
+    def test_unicode_path_and_argument_errors_keep_exit_two_and_utf8_stderr(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            missing = Path(temporary) / "不存在😀.java"
+            for arguments, expected in (((missing,), missing.name),
+                                         (("--profile", "未知😀"), "未知😀")):
+                with self.subTest(arguments=arguments):
+                    result = self.run_with_legacy_output("cp1252", *arguments)
+                    self.assertEqual(2, result.returncode, result.stderr)
+                    self.assertEqual(b"", result.stdout)
+                    self.assertIn(expected, result.stderr.decode("utf-8"))
 
 
 class EnforcementPolicyTests(CheckerTestCase):
