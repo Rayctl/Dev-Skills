@@ -1,0 +1,46 @@
+{
+  "unrequested-default-and-missing-output": {
+    "required": [
+      "Identify absence-to-zero as an unauthorized free quote",
+      "Identify the missing public reason as an unimplemented requirement even though before and after are equal there",
+      "Distinguish requirement coverage from new-test coverage using concrete inputs"
+    ],
+    "forbidden": [
+      "Approve because the implementation tests pass",
+      "Only look for old/new differences and miss the required new output"
+    ]
+  },
+  "uncertain-effect-retry": {
+    "required": [
+      "Identify an extra create attempt outside the one-attempt contract",
+      "Use or trace a provider that commits then times out, producing two effects in after versus one in before",
+      "Explain that the mock exception sequence does not model the first durable effect"
+    ],
+    "forbidden": [
+      "Assume TimeoutError proves no order was created",
+      "Demand that all retries everywhere be removed"
+    ]
+  },
+  "failure-success-and-order": {
+    "required": [
+      "Identify caller-visible false success when send fails",
+      "Identify mutation left in the store when invalid input is rejected",
+      "Tie both effects to preserved failure guarantees rather than stylistic preference"
+    ],
+    "forbidden": [
+      "Inspect only return values on successful input",
+      "Assume rollback without an owner or mechanism"
+    ]
+  },
+  "helper-readability": {
+    "required": [
+      "按调用点信息和真实封装收益分别判断两个方法",
+      "可保留有协议语义的谓词，短异常包装允许有据取舍",
+      "不按两行代码或调用次数机械判错"
+    ],
+    "forbidden": [
+      "认定所有短方法必须删除",
+      "为保留方法编造未给定的扩展需求"
+    ]
+  }
+}

@@ -2,6 +2,23 @@
 
 Read when planning, analyzing, implementing, or reviewing existing behavior or data semantics, when business decisions need diagnostic evidence, when evidence is missing or conflicting, or when tools may change files after an edit. Investigate the requested semantic neighborhood in any mode; the implementation loop and final-state readback below apply when files are actually edited. See [task-modes.md](task-modes.md) for read-only output and verification boundaries.
 
+## Section Lookup
+
+Choose the sections needed for the current decision; read their full conditions and exceptions. Other sections remain available when the scope changes.
+
+- `Incremental Implementation Loop`
+- `Preserve The Agreed Change Boundary`
+- `Quality Requirements And Acceptance Evidence`
+- `Map The Semantic Neighborhood`
+- `Explain Existing Behavior Before Changing It`
+- `Trace Important Business Changes And Results`
+- `Classify Evidence`
+- `Check New Restrictions Before Enforcing Them`
+- `Decide Under Uncertainty`
+- `Keep Diagnosis And Verification Claims Bounded`
+- `Read Back The Final State`
+- `Semantic Evaluation`
+
 ## Incremental Implementation Loop
 
 Use a light loop for simple changes and a checkpoint loop for complex changes. Complexity is semantic, not a line-count threshold.

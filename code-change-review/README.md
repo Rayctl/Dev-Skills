@@ -35,7 +35,7 @@ Java Skill 负责规划、编码过程的质量约束，也可用于局部审查
 从仓库根目录安装：
 
 ```powershell
-Copy-Item -Recurse -Force ".\code-change-review" "$env:USERPROFILE\.codex\skills"
+py -3 scripts/install_skill.py --skill code-change-review --destination "$env:USERPROFILE/.codex/skills/code-change-review"
 ```
 
 ```text
@@ -58,3 +58,5 @@ py -3 -m json.tool ".\code-change-review\evals\cases.json" > $null
 ```
 
 文件格式校验不证明审查行为正确。实际评测要给独立执行者真实提示和原始材料，再由评分者核对结果；不把预期答案交给执行者。
+
+安装命令在克隆后的仓库根目录运行，只接受尚不存在的目标目录。运行安装排除测试和评测材料；维护这些材料时使用仓库副本。已有安装请先安装到临时目录，核对差异和个人修改后再替换。

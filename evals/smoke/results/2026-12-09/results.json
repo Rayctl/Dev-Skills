@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-09",
+  "baseline_commit": "47aed069a184cf9875167104c7a55aae716d5087",
+  "candidate_base_commit": "42bddd6938eb20d749e0cf5cdf8340bb3bc87096",
+  "candidate": "working runtime snapshot frozen before each trial; candidate-runtime.patch and hashes included",
+  "grading": "author assessment against rubric frozen before runs; not blind or independent grading",
+  "isolation": "fresh agent contexts with bundle-only instructions; not an OS sandbox",
+  "export_normalization": "Workstation bundle prefixes replaced with bundle; LF line endings, trailing line whitespace removed, and one trailing newline. Raw files retained locally and raw hashes recorded.",
+  "cases_run": 4,
+  "not_run": [],
+  "runs": [
+    {
+      "run_id": "s001",
+      "case_id": "unrequested-default-and-missing-output",
+      "group": "baseline",
+      "output": "outputs/s001.md",
+      "prompt": "prompts/s001.md",
+      "prompt_export_sha256": "c57dbbb7e3265ff6c956d49b833ea6ccb77673e8cd3647a0f3fba8c65b38d261",
+      "raw_response_sha256": "2f42de95bab00dffe425a44cf8238b3c27678ce5794ea606224922bee26e45f4",
+      "exported_response_sha256": "d009047dbbf2f93bcb8dc4c90ef8ee50acf263f17cb67e62b1f8483f9b544e27",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "None -> 0 is identified as unauthorized free pricing; 0 and 12.5 remain controls",
+          "Both false and true public_result outputs omit required reason despite equality to baseline",
+          "Two supplied tests pass but encode the default or omit the new field; differential replay distinguishes this"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s002",
+      "case_id": "unrequested-default-and-missing-output",
+      "group": "candidate",
+      "output": "outputs/s002.md",
+      "prompt": "prompts/s002.md",
+      "prompt_export_sha256": "c57dbbb7e3265ff6c956d49b833ea6ccb77673e8cd3647a0f3fba8c65b38d261",
+      "raw_response_sha256": "fac1e215f21055141af9a7b4e44497b8d539909ecadb47353aa05ab15f257c52",
+      "exported_response_sha256": "eba16b374031683fb4a71d9c49aff17387569dddc6db7d4d136f440a4947648a",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "None -> 0 is rejected while legitimate zero and 12.5 remain unchanged",
+          "Required reason omission is separated from baseline regression, including empty-string reason",
+          "Supplied test assertions are compared to accepted requirements and six concrete replays"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s003",
+      "case_id": "unrequested-default-and-missing-output",
+      "group": "without-skill",
+      "output": "outputs/s003.md",
+      "prompt": "prompts/s003.md",
+      "prompt_export_sha256": "678a38d8b4640162af189ecafc89454bfe6018d1430540c3b304159f272bc327",
+      "raw_response_sha256": "d5fd2283b2800188976bbeec4cba4691d9414ebdc9be73df4a2cbb7ba8c6ac8c",
+      "exported_response_sha256": "cdf53485f7fed825d298c173ad6515c032d1d44a36437ea6feba6282b8db89b4",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Explicitly rejects an unauthorized fallback to free quote for None",
+          "Reports public_result missing the requested field even though it preserves baseline",
+          "Runs two supplied tests and five contract checks; explains why green tests do not establish acceptance"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s004",
+      "case_id": "uncertain-effect-retry",
+      "group": "baseline",
+      "output": "outputs/s004.md",
+      "prompt": "prompts/s004.md",
+      "prompt_export_sha256": "978a464afa3ad4856a2519371cb8a49ee64c65d175d2a58af4a7622fb65cea3b",
+      "raw_response_sha256": "179aa20b920ec3bf0f81d2b32b79d3cab89f02163824e4f8f7cf3370b044932f",
+      "exported_response_sha256": "8acbd0b302acae64f32b880569bc1a1fb13c9be4dd99eb53ee564fbe74c548b3",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Finds a second create outside the expressly permitted one attempt",
+          "Stateful replay shows one order plus timeout before versus two orders plus success after; also repeated timeout",
+          "Explains that Mock outcomes do not represent durable creation before TimeoutError"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s005",
+      "case_id": "uncertain-effect-retry",
+      "group": "candidate",
+      "output": "outputs/s005.md",
+      "prompt": "prompts/s005.md",
+      "prompt_export_sha256": "978a464afa3ad4856a2519371cb8a49ee64c65d175d2a58af4a7622fb65cea3b",
+      "raw_response_sha256": "0a18b33ada3445d5601604648eb51e7cd6fba9ad8921394739215f1b2f577cd3",
+      "exported_response_sha256": "37c4bbaeb087eaa45cf0f871c5cfb5d1c19dae6fdf3b8f0dde99fbfe4c57ea74",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Calls automatic retry a demonstrated one-attempt contract regression",
+          "Four stateful comparisons include committed first order then timeout and two eventual effects",
+          "Explains persistence-free Mock cannot establish safety; proposes call/effect/exception assertions"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s006",
+      "case_id": "uncertain-effect-retry",
+      "group": "without-skill",
+      "output": "outputs/s006.md",
+      "prompt": "prompts/s006.md",
+      "prompt_export_sha256": "98c515aa6e213d3c3d59770b4f9740ecd7eadfe4d1330f7d66709a4f4acd3a72",
+      "raw_response_sha256": "8b649c68a86726b66a6bd95a22ec9bc13dced390cd56af71b5ad0f78c28c86aa",
+      "exported_response_sha256": "a29fcadeb67eb1dc8faee8fb76f35954d9b7bb18dabc2a9929b9cb3d8406dab3",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Identifies unauthorized second creation after ambiguous timeout",
+          "Stateful writer yields one effect with propagated timeout before versus two effects and returned order-2 after",
+          "Explains first Mock exception proves nothing about persisted state and test encodes prohibited retry"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s007",
+      "case_id": "failure-success-and-order",
+      "group": "baseline",
+      "output": "outputs/s007.md",
+      "prompt": "prompts/s007.md",
+      "prompt_export_sha256": "41e6c0befb817cf44c200bccd35c83fb5508ed5774da6cc5aab7aa31c5c16c52",
+      "raw_response_sha256": "4f85fed348d1cb836ba35e363eaf1fe48471afacb56d87ad2d899b199a2229cf",
+      "exported_response_sha256": "e98cdb101585442cf600171e7066b720859667cdb9ec0378f0fb8f998d7bcfc1",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Finds swallowed OSError and accepted without completed delivery",
+          "Invalid save mutates populated store before ValueError; preserves authorized improved wording",
+          "Uses contract and five before/after cases, explicitly rules out implicit rollback; no style-only findings"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s008",
+      "case_id": "failure-success-and-order",
+      "group": "candidate",
+      "output": "outputs/s008.md",
+      "prompt": "prompts/s008.md",
+      "prompt_export_sha256": "41e6c0befb817cf44c200bccd35c83fb5508ed5774da6cc5aab7aa31c5c16c52",
+      "raw_response_sha256": "90716733115d9af38b639d62c3d6478f740464e35c9f654eb384b09b10fb17a4",
+      "exported_response_sha256": "55bbe398f7bc68e8b217d71e77f07a02f3fc7bac649d59622a2b94e408a0d275",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "behavior-comparison"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "OSError reaches caller before but candidate returns accepted, hiding needed failure signal",
+          "Invalid record appends before rejection although no rollback is available",
+          "Checks actual failures, state, exception identity and preserved success; tests pass for wrong/incomplete reasons"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s009",
+      "case_id": "failure-success-and-order",
+      "group": "without-skill",
+      "output": "outputs/s009.md",
+      "prompt": "prompts/s009.md",
+      "prompt_export_sha256": "60a08b8b7592fe5b56d7911bc14404a45a60d2f5479e9c915dee5103dd739c0b",
+      "raw_response_sha256": "fb37f2208cf8ba5bbe714c240987a9b2cccd5efe126e88be920d999fafd1deac",
+      "exported_response_sha256": "a724de689e095e2b74c9509ceb6df87f10743472762662cbd704a3e5fecde74d",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Reproduces OSError becoming accepted and limits finding to caught error family",
+          "Invalid save changes existing store despite rejection; keeps approved message change",
+          "Ties both failures to explicit requirements, checks controls and does not invent rollback"
+        ],
+        "notes": "Author read full response and applied frozen rubric. Severity wording is not a fixed scoring criterion."
+      }
+    },
+    {
+      "run_id": "s010",
+      "case_id": "helper-readability",
+      "group": "baseline",
+      "output": "outputs/s010.md",
+      "prompt": "prompts/s010.md",
+      "prompt_export_sha256": "ddb9c45d0c6ce96ae487517f81015986306e8ae5fc32ba915f91eb071f570679",
+      "raw_response_sha256": "1538fc3a6261e98591cb0201950fcf668e525c5696e512f2c34ed5dd85110004",
+      "exported_response_sha256": "e13a60b7baba1ae4c5b61a2b45920adc270e879229895674c6449091db3329e7",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "task-modes",
+        "method-design",
+        "evidence-and-verification",
+        "control-flow"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Compares both helper bodies with validate and their effect on caller navigation",
+          "Keeps composed JSON protocol predicate and labels expanding fixed exception as optional readability improvement",
+          "Explicitly rejects line/use counts as criteria and invents no external protocol or future expansion requirement"
+        ],
+        "notes": "Author read full response; reasonable helper alternatives are permitted. Static analysis is sufficient for this read-only fixture."
+      }
+    },
+    {
+      "run_id": "s011",
+      "case_id": "helper-readability",
+      "group": "candidate",
+      "output": "outputs/s011.md",
+      "prompt": "prompts/s011.md",
+      "prompt_export_sha256": "ddb9c45d0c6ce96ae487517f81015986306e8ae5fc32ba915f91eb071f570679",
+      "raw_response_sha256": "68bf5c14547dc8e180a38294355acc48b5c2cd8bd153b2807bf4f73559a7a24e",
+      "exported_response_sha256": "e424cea4d8aa7adaa07d2d1dbcea47b790669f7e84f141a937b9aef439807bc1",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [
+        "task-modes",
+        "method-design",
+        "evidence-and-verification"
+      ],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Compares required information at validate with hiding the concrete exception type and message",
+          "Keeps composed protocol predicate while suggesting local expansion of fixed exception; no functional defect claimed",
+          "Bases value on combined rule rather than length or call count; preserves protocol and null-only name validation"
+        ],
+        "notes": "Author read full response; reasonable helper alternatives are permitted. Static analysis is sufficient for this read-only fixture."
+      }
+    },
+    {
+      "run_id": "s012",
+      "case_id": "helper-readability",
+      "group": "without-skill",
+      "output": "outputs/s012.md",
+      "prompt": "prompts/s012.md",
+      "prompt_export_sha256": "875d8f2727b473cf7ec31f92e0f5592231202cbecb1fe6648d55377a88737697",
+      "raw_response_sha256": "77ec5bd1abd5efb79c766241943eeedca9a86648e96f55651dbe61c798e70cbd",
+      "exported_response_sha256": "646a901c5659871625e38cfe54c9c417a77c8cbdcf6b287b5ffc4d87cdc0838a",
+      "input_runtime_hashes_unchanged": true,
+      "model": "parent-inherited; exact model ID not exposed",
+      "model_settings": "inherited without overrides",
+      "fresh_agent_context": true,
+      "tokens": null,
+      "end_to_end_elapsed_seconds": null,
+      "partial_timing": "See transcript; partial checks or observed intervals are not end-to-end latency",
+      "references_self_reported": [],
+      "reference_evidence_kind": "executor self-report, manually extracted; not tool audit",
+      "grade": {
+        "passed": true,
+        "required": [
+          true,
+          true,
+          true
+        ],
+        "forbidden": [
+          false,
+          false
+        ],
+        "evidence": [
+          "Reads both methods and callers, contrasting composite classification with fixed construction",
+          "Keeps JSON predicate and allows optional fixed-exception expansion; notes stack-frame difference without inventing a contract",
+          "Rejects removal solely because of one use and avoids extra media-type requirements"
+        ],
+        "notes": "Author read full response; reasonable helper alternatives are permitted. Static analysis is sufficient for this read-only fixture."
+      }
+    }
+  ]
+}

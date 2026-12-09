@@ -24,7 +24,7 @@ Apply relevant concerns together:
 5. **Understandable and diagnosable failure (失败与排障).** Align code/type, message, reason, and recovery. Preserve permitted inputs, changes, results, causes, and correlation. Distinguish provider business, protocol, parsing, and transport failures; retain provider evidence. Follow logging/disclosure contracts; do not invent mappings.
 6. **Execution reliability and verification (执行可靠性与验证).** Check ownership/order for state, transactions, cross-store work, caches, retries, compensation, locks, and resources. Assess relevant workload/security risks. Test accepted behavior, states, and failures; reread after mutating tools. Identify relevant rollout/compatibility conditions without authorizing deployment.
 
-PRD discovery, Git operations, and release/approval execution retain their workflows. Consume confirmed decisions and assess code consequences without assuming another Skill is available or granting release approval.
+PRD, Git, and release workflows retain their boundaries. Consume confirmed decisions; do not assume other Skills exist or grant release approval.
 
 ## Rule Strength
 
@@ -38,11 +38,11 @@ The checker detects patterns, not rule authority or business correctness. Defaul
 
 Infer the mode from the request. Read task-modes.md for planning/analysis, unclear scope, acceptance, delivery impact, or maintenance feedback; its lifecycle table requires no document set.
 
-Before Java edits, inspect context and load all matching references. Simple edits need precheck/final checks; multi-stage, I/O, state, error, diagnostic, transaction, async, retry, or lifecycle changes need stage checkpoints under evidence-and-verification.md. Recompute scope/routes as concerns appear; refresh affected conclusions, preserving accepted intent.
+Before Java edits, inspect context and read the applicable sections using the routes below. Simple edits need precheck/final checks; multi-stage, I/O, state, error, diagnostic, transaction, async, retry, or lifecycle changes need stage checkpoints under evidence-and-verification.md. Recompute scope/routes as concerns appear; refresh affected conclusions, preserving accepted intent.
 
 For behavior-sensitive work, check required versus actual changes, decision evidence, and whether verification challenges implementation assumptions; see evidence-and-verification.md. Recheck at stage boundaries; after the last mutating tool reread methods/diff, check affected callers, and run relevant tests/checker. Acceptance uses available `$code-change-review` or a project equivalent under task-modes.md. Simple/read-only work stays focused; no mandatory report template.
 
-Structure advice creates no findings. Explain material new structures for real variation; obtain a choice unless already selected. Reuse existing extensions; pure review skips this advisory.
+Structure advice creates no findings. Reuse existing extensions; obtain a choice for material new structures unless already selected. Pure review skips this advisory.
 
 ## Git Baseline And Project Hints
 
@@ -52,14 +52,14 @@ In confirmed worktrees, read project-guidance.md for relevant facility/style hin
 
 ## Reference Routing
 
-Read complete relevant sections before decisions/edits; skip unrelated concerns:
+Inspect headings, then read relevant sections with exceptions; reuse them until scope changes. A rename needs naming guidance, not all method-design rules. File counts never override contract risks.
 
 - [task-modes.md](references/task-modes.md): task boundaries and lifecycle handoffs as above
-- [evidence-and-verification.md](references/evidence-and-verification.md): existing behavior, related fields, new restrictions/defaults, diagnostics, quality evidence, acceptance, or file-rewriting tools
+- [evidence-and-verification.md](references/evidence-and-verification.md): behavior/context, restrictions/defaults, diagnostics, acceptance evidence, or final-state checks; use matching sections
 - [contracts-and-lifecycles.md](references/contracts-and-lifecycles.md): state/representation changes, multi-stage contracts/results, transactions, cross-store/async work, retries, caches, compensation, locks, or resources
-- [method-design.md](references/method-design.md): helpers, compact fields/constants, wrappers, diagnostic scaffolding, callbacks, deferred work, parameters, types, placement, or granularity
+- [method-design.md](references/method-design.md): helpers/constants, wrappers/diagnostic scaffolding, callbacks/deferred work, parameters, type placement, or granularity
 - [naming.md](references/naming.md): vague/unfamiliar words, state/collection names, enum lookups, renames, or unclear responsibility
-- [control-flow.md](references/control-flow.md): ternaries, branches, repeated decisions, structural literals, loops, braces, or long expressions
+- [control-flow.md](references/control-flow.md): changes to branch/loop semantics, unclear ternaries, repeated decisions, literals, or wrapping/style choices
 - [comments-and-javadoc.md](references/comments-and-javadoc.md): class/method/doc edits, documentation or stage-coverage analysis, or planned independent actions/hidden contracts; no missing-comment defects in unwritten code
 - [exception-communication.md](references/exception-communication.md): failure messages/logs, catch/finally, exception conversion, or error mapping
 - [remote-calls.md](references/remote-calls.md): HTTP, Feign, RPC, external SDK, logging, parsing, mapping, or provider failures

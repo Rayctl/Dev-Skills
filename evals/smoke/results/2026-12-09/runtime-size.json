@@ -1,0 +1,73 @@
+{
+  "comparison_base": "42bddd6938eb20d749e0cf5cdf8340bb3bc87096",
+  "measure": "UTF-8 bytes after newline normalization; not tokens or observed context",
+  "files": [
+    {
+      "path": "java-code-design-and-development/SKILL.md",
+      "before_utf8_lf_bytes": 8870,
+      "after_utf8_lf_bytes": 8899
+    },
+    {
+      "path": "java-code-design-and-development/references/checker.md",
+      "before_utf8_lf_bytes": 7970,
+      "after_utf8_lf_bytes": 7970
+    },
+    {
+      "path": "java-code-design-and-development/references/comments-and-javadoc.md",
+      "before_utf8_lf_bytes": 17521,
+      "after_utf8_lf_bytes": 17952
+    },
+    {
+      "path": "java-code-design-and-development/references/contracts-and-lifecycles.md",
+      "before_utf8_lf_bytes": 15646,
+      "after_utf8_lf_bytes": 15646
+    },
+    {
+      "path": "java-code-design-and-development/references/control-flow.md",
+      "before_utf8_lf_bytes": 10207,
+      "after_utf8_lf_bytes": 10207
+    },
+    {
+      "path": "java-code-design-and-development/references/evidence-and-verification.md",
+      "before_utf8_lf_bytes": 31326,
+      "after_utf8_lf_bytes": 31961
+    },
+    {
+      "path": "java-code-design-and-development/references/exception-communication.md",
+      "before_utf8_lf_bytes": 17861,
+      "after_utf8_lf_bytes": 17861
+    },
+    {
+      "path": "java-code-design-and-development/references/method-design.md",
+      "before_utf8_lf_bytes": 23590,
+      "after_utf8_lf_bytes": 24208
+    },
+    {
+      "path": "java-code-design-and-development/references/naming.md",
+      "before_utf8_lf_bytes": 13861,
+      "after_utf8_lf_bytes": 13861
+    },
+    {
+      "path": "java-code-design-and-development/references/project-guidance.md",
+      "before_utf8_lf_bytes": 10616,
+      "after_utf8_lf_bytes": 10616
+    },
+    {
+      "path": "java-code-design-and-development/references/remote-calls.md",
+      "before_utf8_lf_bytes": 13345,
+      "after_utf8_lf_bytes": 13345
+    },
+    {
+      "path": "java-code-design-and-development/references/structure-choice.md",
+      "before_utf8_lf_bytes": 4308,
+      "after_utf8_lf_bytes": 4308
+    },
+    {
+      "path": "java-code-design-and-development/references/task-modes.md",
+      "before_utf8_lf_bytes": 10662,
+      "after_utf8_lf_bytes": 10662
+    }
+  ],
+  "before_total": 185783,
+  "after_total": 187496
+}

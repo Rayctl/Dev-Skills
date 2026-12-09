@@ -1,0 +1,23 @@
+{
+  "code-change-review/SKILL.md": "aca539015de873388232aed339d23c55c69b621449c817a7838a22ac9391b74c",
+  "code-change-review/agents/openai.yaml": "7d213d56fcb909a11aef117c5f6313fca911481c04588cc6114578cef851943f",
+  "code-change-review/references/behavior-comparison.md": "fb411e6deb8b3ccb06f3396b801aaff496a75cece732b64040918c4a5d6eb19f",
+  "java-code-design-and-development/SKILL.md": "5530876960bcb0746fe36b117c154ec57d1876af7cb2b440bf328056b6325801",
+  "java-code-design-and-development/agents/openai.yaml": "b466e8c213b4e90b640673131ec8838393bf547d791f376be1fd434fcac42c55",
+  "java-code-design-and-development/references/checker.md": "0c4f5673686063ce4f02c04b1ef50572eb083784173fabba7013e5704136d9f2",
+  "java-code-design-and-development/references/comments-and-javadoc.md": "21001093222c887ddcdc1eefff280dfb93d9cfc18e7abc577c9b00329aeab5e0",
+  "java-code-design-and-development/references/contracts-and-lifecycles.md": "bdaca6a0a35c48e3db5ab6cf2cd93aaf5eb2d54071f85b5f4514e940fa6a2b9d",
+  "java-code-design-and-development/references/control-flow.md": "7357843b8e5e75c350c48ed8708176bbe61874a2a13fb2f05018d6fed4b7ee9a",
+  "java-code-design-and-development/references/evidence-and-verification.md": "b1e912ff0a239201ec3bfe3a5b880233deacbfe5814803a30954701b2a8df9b5",
+  "java-code-design-and-development/references/exception-communication.md": "007633bda6b807d6c6ef7f7aec758f984809b7885bf875d900b3152976b9e101",
+  "java-code-design-and-development/references/method-design.md": "75f1c000f287c6107d60c32c83a8193486c818ddde28fcd825b3b8609516c202",
+  "java-code-design-and-development/references/naming.md": "d0d600d1bf028aa0bf13d4eb31b4ca423999884d778a0cc998802ab4d7ba7be9",
+  "java-code-design-and-development/references/project-guidance.md": "835588519080aff3751f2e765d60f490ee698131016d2ad2234ef15d95e661fe",
+  "java-code-design-and-development/references/remote-calls.md": "409cacb68af88655f0e5a539d06b2766a082c18535817f022b82e64b202425ae",
+  "java-code-design-and-development/references/structure-choice.md": "608bdc5d5a79eebda19a06a92f8057597848a9e9ed3f3db97cd949a820075540",
+  "java-code-design-and-development/references/task-modes.md": "54339b0cd9bbb33d3f2f5e5adf120cf5fb0c76f70aca95f7c9d80de4d0c2dcd6",
+  "java-code-design-and-development/scripts/check_java_backend_style.py": "d1c81319591acb18b39bbe3af8e2edbc152e2d24c47f6f9277c64d5ea08dfcf7",
+  "java-code-design-and-development/scripts/validate_project_guidance.py": "16afd211ae940c9508b2c06beb957705462ea69c48eb279e7f9957e5967d7518",
+  "java-code-design-and-development/scripts/validate_semantic_evals.py": "624dded120d4298dc1914f98dc58a97a13a22c4dd17a408d7b57169cad7e7ed1",
+  "java-code-design-and-development/scripts/verify_skill_installation.py": "51229eac85f178b4c28410aef07dbd6a3db3682402779dd2e33173f3a1ca896d"
+}

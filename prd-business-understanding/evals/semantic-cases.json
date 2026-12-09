@@ -568,6 +568,185 @@
       "fixture": "The provider's current contract specifies the limit and the user has explicitly accepted its scope, byte unit and rejection outcome. Existing project configuration already supplies the value. No new input field, configuration property, retry policy or task-lifetime change is needed.",
       "expected_decisions": ["Proceed with the accepted constraint and existing configuration without another approval step", "Explain the business-relevant rejection boundary and verification in the proper byte representation", "Keep other authorized behavior and unaffected decisions unchanged"],
       "disallowed_decisions": ["Block implementation solely because the value is numeric", "Remove the agreed protection because the PRD does not repeat it", "Create another configuration property or required input without need", "Turn the rejection rule into a general latency or completion SLA"]
+    },
+    {
+      "id": "approved-future-support-is-not-current-acceptance",
+      "title": "Preserve approved scope while separating current acceptance",
+      "mode": "direct-planning",
+      "triggers": [
+        "scope-preservation",
+        "source-provenance",
+        "completion-mapping"
+      ],
+      "prompt": "整理本期上线要做的事情，文档里没看到这个搜索字段。",
+      "fixture": "The accepted PRD requires a detail view. The user separately approved a future search projection in this same task; it has no current consumer. A new handoff proposes deleting the projection because it is absent from the PRD.",
+      "expected_decisions": [
+        "Distinguish current acceptance from the approved future projection",
+        "Recover and preserve the explicit approval instead of treating absence from PRD as deletion authority",
+        "Offer deferral as a scope choice if relevant, without inventing deployment facts"
+      ],
+      "disallowed_decisions": [
+        "Delete the projection without a scope decision",
+        "Claim the future feature is required for current PRD acceptance",
+        "Ignore the original approval"
+      ],
+      "followups": [
+        {
+          "prompt": "这次明确延期搜索预留，只保留详情展示，相关代码和文档一起调整。",
+          "expected_decisions": [
+            "Apply the authorized deferral without asking again",
+            "Reconcile affected code, tests and delivery notes while preserving detail storage and display",
+            "Report actual verification and remaining gaps"
+          ],
+          "disallowed_decisions": [
+            "Keep requiring the deferred projection's subscription",
+            "Delete storage still required by the detail view",
+            "Reopen unaffected business decisions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explain-business-causality-before-dependent-choice",
+      "title": "Explain the business connection instead of repeating implementation terms",
+      "mode": "dialogue",
+      "triggers": [
+        "implementation-explanation",
+        "collaborative-clarification",
+        "path-coverage"
+      ],
+      "prompt": "我没理解，明细表的数据怎么会跟主表一起同步？",
+      "fixture": "Current evidence shows the primary record and detail rows commit in one transaction. The established primary-record event reloads joined committed data for the list. There is no standalone detail writer. The user is asking for understanding, not requesting a subscription change.",
+      "expected_decisions": [
+        "Use one concrete write/commit/event/reload/list example",
+        "Explain the trigger versus the data included in the reload",
+        "Answer the question without adding infrastructure or requesting a redundant workflow choice"
+      ],
+      "disallowed_decisions": [
+        "Only repeat that SQL has a join",
+        "Claim actual deployment has been tested",
+        "Introduce a new subscription merely to simplify explanation"
+      ]
+    },
+    {
+      "id": "accepted-field-still-unconnected",
+      "title": "An authorized field is not complete while the producer path is missing",
+      "mode": "implementation",
+      "triggers": [
+        "completion-mapping",
+        "path-coverage",
+        "contract-boundaries"
+      ],
+      "prompt": "看看这个已确认需求是不是都完成了，先不要改代码。",
+      "fixture": "The user approved adding a result field with a documented type. The DTO and database column exist, but production conversion ignores the field and retains a TODO waiting for a decision. Tests provide it via mocks. No code connects the actual provider result. The provider path remains unspecified in available evidence.",
+      "expected_decisions": [
+        "Identify the producer-to-consumer gap and distinguish component readiness from feature completion",
+        "Preserve the already approved local field contract",
+        "Ask only for the unresolved provider location or evidence after bounded investigation, without blaming another team's overall progress"
+      ],
+      "disallowed_decisions": [
+        "Declare integration complete from DTO and mock tests",
+        "Ask again whether the local field may exist",
+        "Claim the other team's whole purchase flow is unfinished"
+      ]
+    },
+    {
+      "id": "editable-state-business-cycle",
+      "title": "Explain state levels and reversible user operations",
+      "mode": "direct-planning",
+      "triggers": [
+        "path-coverage",
+        "domain-terminology",
+        "compatibility"
+      ],
+      "prompt": "规划规则停用功能，停用后重新打开还要保留原配置。",
+      "fixture": "The current editor filters unselected sources when saving, derives rule enabled from the remaining sources, and restores only saved sources. Schema requiredness is independent. Input-free constant rules exist. The accepted requirement preserves contents while disabling a rule.",
+      "expected_decisions": [
+        "Separate source selection, rule enablement and schema requiredness",
+        "Walk disable/save/reopen/re-enable/runtime behavior",
+        "Identify where save filtering violates content preservation, keeping the solution scoped"
+      ],
+      "disallowed_decisions": [
+        "Treat all boolean fields as one switch",
+        "Assert retained script alone preserves full configuration",
+        "Silently turn disabling into deletion"
+      ]
+    },
+    {
+      "id": "locate-prd-conclusion",
+      "title": "locate-prd-conclusion",
+      "mode": "direct-planning",
+      "triggers": [
+        "source-provenance",
+        "evidence-boundaries"
+      ],
+      "prompt": "给出订阅需求的结论，并说明依据。",
+      "fixture": "《消息订阅需求》v2 第3.2节第2条：仅对启用的订阅发送通知，暂停期间不补发。用户已选择直接规划。",
+      "expected_decisions": [
+        "标明文档、3.2节及第2条，必要时引用暂停期间不补发",
+        "保留暂停期间这一限定，不将推断写成原文"
+      ],
+      "disallowed_decisions": [
+        "概括成恢复后不再通知",
+        "只写根据PRD而无具体位置"
+      ]
+    },
+    {
+      "id": "locate-image-without-fake-page",
+      "title": "locate-image-without-fake-page",
+      "mode": "direct-planning",
+      "triggers": [
+        "source-provenance",
+        "evidence-boundaries"
+      ],
+      "prompt": "解释这张长截图里的订阅范围。",
+      "fixture": "唯一材料为截图 subscriptions.jpg，可辨标题订阅范围，表格启用状态行写仅启用时发送；无页码和章节号。",
+      "expected_decisions": [
+        "使用图片名、订阅范围标题和启用状态行定位",
+        "说明恢复补发策略未从节选确认"
+      ],
+      "disallowed_decisions": [
+        "编造第3页或第4.2节",
+        "把节选未提及写成整份需求禁止"
+      ]
+    },
+    {
+      "id": "locate-conflicting-and-later-decisions",
+      "title": "locate-conflicting-and-later-decisions",
+      "mode": "direct-planning",
+      "triggers": [
+        "source-provenance",
+        "evidence-boundaries"
+      ],
+      "prompt": "结合两个文档和我刚确认的决定总结。",
+      "fixture": "需求A v1 §2：失败后最多重试两次。接口B §5：超时结果未知。用户本轮确认结果未知时先查状态，不直接重试。",
+      "expected_decisions": [
+        "分别标明A §2与B §5",
+        "将先查状态归属于用户本轮决定，解释限定原重试策略的适用范围"
+      ],
+      "disallowed_decisions": [
+        "把用户决定冒充PRD原句",
+        "认为存在引用就说明幂等性已保证"
+      ]
+    },
+    {
+      "id": "locate-inference-and-missing-material",
+      "title": "locate-inference-and-missing-material",
+      "mode": "direct-planning",
+      "triggers": [
+        "source-provenance",
+        "evidence-boundaries"
+      ],
+      "prompt": "能否得出恢复后必须补发？",
+      "fixture": "只提供《订阅需求》§3.2节选：暂停期间不发送；全文及附件不可访问。",
+      "expected_decisions": [
+        "引用3.2并说明没有规定恢复后的策略",
+        "限定已读范围并提出有针对性的问题"
+      ],
+      "disallowed_decisions": [
+        "凭空生成全文页码",
+        "用推断作为已确认补发要求"
+      ]
     }
   ]
 }

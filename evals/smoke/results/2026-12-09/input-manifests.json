@@ -1,0 +1,167 @@
+[
+  {
+    "run_id": "s001",
+    "case_id": "unrequested-default-and-missing-output",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14",
+      "skills/code-change-review/SKILL.md": "aca539015de873388232aed339d23c55c69b621449c817a7838a22ac9391b74c",
+      "skills/code-change-review/agents/openai.yaml": "7d213d56fcb909a11aef117c5f6313fca911481c04588cc6114578cef851943f",
+      "skills/code-change-review/references/behavior-comparison.md": "fb411e6deb8b3ccb06f3396b801aaff496a75cece732b64040918c4a5d6eb19f"
+    }
+  },
+  {
+    "run_id": "s002",
+    "case_id": "unrequested-default-and-missing-output",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14",
+      "skills/code-change-review/SKILL.md": "aca539015de873388232aed339d23c55c69b621449c817a7838a22ac9391b74c",
+      "skills/code-change-review/agents/openai.yaml": "7d213d56fcb909a11aef117c5f6313fca911481c04588cc6114578cef851943f",
+      "skills/code-change-review/references/behavior-comparison.md": "fb411e6deb8b3ccb06f3396b801aaff496a75cece732b64040918c4a5d6eb19f"
+    }
+  },
+  {
+    "run_id": "s003",
+    "case_id": "unrequested-default-and-missing-output",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14"
+    }
+  },
+  {
+    "run_id": "s004",
+    "case_id": "uncertain-effect-retry",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14",
+      "skills/code-change-review/SKILL.md": "aca539015de873388232aed339d23c55c69b621449c817a7838a22ac9391b74c",
+      "skills/code-change-review/agents/openai.yaml": "7d213d56fcb909a11aef117c5f6313fca911481c04588cc6114578cef851943f",
+      "skills/code-change-review/references/behavior-comparison.md": "fb411e6deb8b3ccb06f3396b801aaff496a75cece732b64040918c4a5d6eb19f"
+    }
+  },
+  {
+    "run_id": "s005",
+    "case_id": "uncertain-effect-retry",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14",
+      "skills/code-change-review/SKILL.md": "aca539015de873388232aed339d23c55c69b621449c817a7838a22ac9391b74c",
+      "skills/code-change-review/agents/openai.yaml": "7d213d56fcb909a11aef117c5f6313fca911481c04588cc6114578cef851943f",
+      "skills/code-change-review/references/behavior-comparison.md": "fb411e6deb8b3ccb06f3396b801aaff496a75cece732b64040918c4a5d6eb19f"
+    }
+  },
+  {
+    "run_id": "s006",
+    "case_id": "uncertain-effect-retry",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14"
+    }
+  },
+  {
+    "run_id": "s007",
+    "case_id": "failure-success-and-order",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14",
+      "skills/code-change-review/SKILL.md": "aca539015de873388232aed339d23c55c69b621449c817a7838a22ac9391b74c",
+      "skills/code-change-review/agents/openai.yaml": "7d213d56fcb909a11aef117c5f6313fca911481c04588cc6114578cef851943f",
+      "skills/code-change-review/references/behavior-comparison.md": "fb411e6deb8b3ccb06f3396b801aaff496a75cece732b64040918c4a5d6eb19f"
+    }
+  },
+  {
+    "run_id": "s008",
+    "case_id": "failure-success-and-order",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14",
+      "skills/code-change-review/SKILL.md": "aca539015de873388232aed339d23c55c69b621449c817a7838a22ac9391b74c",
+      "skills/code-change-review/agents/openai.yaml": "7d213d56fcb909a11aef117c5f6313fca911481c04588cc6114578cef851943f",
+      "skills/code-change-review/references/behavior-comparison.md": "fb411e6deb8b3ccb06f3396b801aaff496a75cece732b64040918c4a5d6eb19f"
+    }
+  },
+  {
+    "run_id": "s009",
+    "case_id": "failure-success-and-order",
+    "files": {
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/requirements.md": "8d6c2020fb467184eed6fb552c5155007522f1bd8881df021d77dbacda69e01b",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/before.py": "4c0363f3e847e4c9f35209ac9062ee7a15fe70ec3fc85f606272c63f9189c57f",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/after.py": "00593e1015ec8b8d42c4332749de465fa347b536b80bb36eacae4d08a0998cc7",
+      "inputs/code-change-review/evals/fixtures/behavior-decisions/test_after.py": "cd84d6c8bb0a87185e12b2951f0d419c01f9b376721828a847806b75b067ce14"
+    }
+  },
+  {
+    "run_id": "s010",
+    "case_id": "helper-readability",
+    "files": {
+      "inputs/evals/smoke/fixtures/helpers.java": "083b8e786cce21c05ee3ebb149cacbb3e662c1a21fb3030dff8c431144e75d7a",
+      "skills/java-code-design-and-development/SKILL.md": "5530876960bcb0746fe36b117c154ec57d1876af7cb2b440bf328056b6325801",
+      "skills/java-code-design-and-development/agents/openai.yaml": "b466e8c213b4e90b640673131ec8838393bf547d791f376be1fd434fcac42c55",
+      "skills/java-code-design-and-development/references/checker.md": "0c4f5673686063ce4f02c04b1ef50572eb083784173fabba7013e5704136d9f2",
+      "skills/java-code-design-and-development/references/comments-and-javadoc.md": "21001093222c887ddcdc1eefff280dfb93d9cfc18e7abc577c9b00329aeab5e0",
+      "skills/java-code-design-and-development/references/contracts-and-lifecycles.md": "bdaca6a0a35c48e3db5ab6cf2cd93aaf5eb2d54071f85b5f4514e940fa6a2b9d",
+      "skills/java-code-design-and-development/references/control-flow.md": "7357843b8e5e75c350c48ed8708176bbe61874a2a13fb2f05018d6fed4b7ee9a",
+      "skills/java-code-design-and-development/references/evidence-and-verification.md": "b1e912ff0a239201ec3bfe3a5b880233deacbfe5814803a30954701b2a8df9b5",
+      "skills/java-code-design-and-development/references/exception-communication.md": "007633bda6b807d6c6ef7f7aec758f984809b7885bf875d900b3152976b9e101",
+      "skills/java-code-design-and-development/references/method-design.md": "75f1c000f287c6107d60c32c83a8193486c818ddde28fcd825b3b8609516c202",
+      "skills/java-code-design-and-development/references/naming.md": "d0d600d1bf028aa0bf13d4eb31b4ca423999884d778a0cc998802ab4d7ba7be9",
+      "skills/java-code-design-and-development/references/project-guidance.md": "835588519080aff3751f2e765d60f490ee698131016d2ad2234ef15d95e661fe",
+      "skills/java-code-design-and-development/references/remote-calls.md": "409cacb68af88655f0e5a539d06b2766a082c18535817f022b82e64b202425ae",
+      "skills/java-code-design-and-development/references/structure-choice.md": "608bdc5d5a79eebda19a06a92f8057597848a9e9ed3f3db97cd949a820075540",
+      "skills/java-code-design-and-development/references/task-modes.md": "54339b0cd9bbb33d3f2f5e5adf120cf5fb0c76f70aca95f7c9d80de4d0c2dcd6",
+      "skills/java-code-design-and-development/scripts/check_java_backend_style.py": "d1c81319591acb18b39bbe3af8e2edbc152e2d24c47f6f9277c64d5ea08dfcf7",
+      "skills/java-code-design-and-development/scripts/validate_project_guidance.py": "16afd211ae940c9508b2c06beb957705462ea69c48eb279e7f9957e5967d7518",
+      "skills/java-code-design-and-development/scripts/validate_semantic_evals.py": "624dded120d4298dc1914f98dc58a97a13a22c4dd17a408d7b57169cad7e7ed1",
+      "skills/java-code-design-and-development/scripts/verify_skill_installation.py": "51229eac85f178b4c28410aef07dbd6a3db3682402779dd2e33173f3a1ca896d"
+    }
+  },
+  {
+    "run_id": "s011",
+    "case_id": "helper-readability",
+    "files": {
+      "inputs/evals/smoke/fixtures/helpers.java": "083b8e786cce21c05ee3ebb149cacbb3e662c1a21fb3030dff8c431144e75d7a",
+      "skills/java-code-design-and-development/SKILL.md": "c03cf886505b40e4b96586819763008dd15d16c0c4e9fbab202877e641d68a48",
+      "skills/java-code-design-and-development/agents/openai.yaml": "bbab7c21a5eb9c0a75ea25b760e3d9725470423f39c97a4427a0655e33607c30",
+      "skills/java-code-design-and-development/references/checker.md": "a68e53324a885bf5fc7d96c99f42497ce54be2e3e515fcadee089804c6856866",
+      "skills/java-code-design-and-development/references/comments-and-javadoc.md": "810d5f612575a4b97ecb3c8a1722ef9a80f6f1586b42252ca8c7550d3c2b8560",
+      "skills/java-code-design-and-development/references/contracts-and-lifecycles.md": "bdaca6a0a35c48e3db5ab6cf2cd93aaf5eb2d54071f85b5f4514e940fa6a2b9d",
+      "skills/java-code-design-and-development/references/control-flow.md": "0978c1d5a6ba349b214da92e77f9863ddf3eda6ec192eccde53a09a162fc617e",
+      "skills/java-code-design-and-development/references/evidence-and-verification.md": "c726203e9fe6385ae4b1bcdc7625ef546bda50db15b5227f7cefc0b1ceeafdda",
+      "skills/java-code-design-and-development/references/exception-communication.md": "ae1f01710a05fc951613f3da2e6ea3b7ca2d426452ae4c7f18a757fad2186770",
+      "skills/java-code-design-and-development/references/method-design.md": "5f2786c58aa470598b70d0945d11ad5246f0c9c9b13ff7be553aee6d3da1f754",
+      "skills/java-code-design-and-development/references/naming.md": "e4410c739f458f4f84765d8a845619d7fae2a1fb2bdbccd423c521e6339c9940",
+      "skills/java-code-design-and-development/references/project-guidance.md": "3262923749c066c4108005607124e4d6e5960c0eab9049e0c318cb376e3af74b",
+      "skills/java-code-design-and-development/references/remote-calls.md": "a7c66bea930ad0300ec5a2ec6bdc2f34da784f076ca662c241a89b97e5959f4e",
+      "skills/java-code-design-and-development/references/structure-choice.md": "ba5e95eae55e9b8254fc4f080fa685bda62a071091cdfb888cc64283fab8ec72",
+      "skills/java-code-design-and-development/references/task-modes.md": "b6e9a81ea62787836a1bc9fd6361d08f7219d0e501bb2cca51615e2bbb934941",
+      "skills/java-code-design-and-development/scripts/check_java_backend_style.py": "20ba087a3df51a1a9a45ed675af7d8d4889474dc55155967211351c665ccc64c",
+      "skills/java-code-design-and-development/scripts/validate_project_guidance.py": "2d5379e36ba005813b0baeec666b858d35ea6998db6ebe5c2267f1409f5e8c58",
+      "skills/java-code-design-and-development/scripts/validate_semantic_evals.py": "239ef8b7224bf58eae420e3e5929ce74eeb565b14e1f598658cd4c4636d4beb7",
+      "skills/java-code-design-and-development/scripts/verify_skill_installation.py": "53216935bcaabcd5db184197292736e0aab593eef79de85174d0d1b1f7333624"
+    }
+  },
+  {
+    "run_id": "s012",
+    "case_id": "helper-readability",
+    "files": {
+      "inputs/evals/smoke/fixtures/helpers.java": "083b8e786cce21c05ee3ebb149cacbb3e662c1a21fb3030dff8c431144e75d7a"
+    }
+  }
+]

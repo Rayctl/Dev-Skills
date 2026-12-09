@@ -8,7 +8,12 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
-import yaml
+try:
+    import yaml
+except ModuleNotFoundError as error:
+    if error.name != 'yaml':
+        raise
+    raise SystemExit('Missing PyYAML. Run: python -m pip install -r requirements-dev.txt') from None
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
@@ -117,6 +122,33 @@ def validate_transcripts(report_path):
                 str(path) + ": transcript hash mismatch")
 
 
+def validate_run_coverage(report, coverage):
+    """Check a frozen run plan, independently of later catalog additions."""
+    require(isinstance(report, dict) and isinstance(coverage, dict), 'Invalid report or coverage')
+    cases, groups = coverage.get('case_ids'), coverage.get('groups')
+    for name, values in (('cases', cases), ('groups', groups)):
+        require(isinstance(values, list) and values and all(isinstance(x, str) and x for x in values)
+                and len(values) == len(set(values)), 'Invalid coverage ' + name)
+    not_run = report.get('not_run')
+    require(isinstance(not_run, list) and all(isinstance(x, str) for x in not_run)
+            and len(not_run) == len(set(not_run)) and set(not_run) <= set(cases), 'Invalid not_run IDs')
+    seen, run_ids = set(), set()
+    require(isinstance(report.get('runs'), list), 'Invalid runs')
+    for run in report['runs']:
+        require(isinstance(run, dict) and all(isinstance(run.get(k), str) and run[k]
+                for k in ('run_id', 'case_id', 'group')), 'Invalid run identity')
+        identity = run['run_id']
+        pair = (run['case_id'], run['group'])
+        require(identity not in run_ids and pair not in seen, 'Duplicate run or case/group')
+        require(pair[0] in cases and pair[1] in groups, 'Unknown case/group')
+        run_ids.add(identity)
+        seen.add(pair)
+    expected = {(case, group) for case in cases if case not in not_run for group in groups}
+    require(seen == expected, 'Missing group results or overlap with not_run')
+    require(type(report.get('cases_run')) is int
+            and report['cases_run'] == len(cases) - len(not_run), 'cases_run mismatch')
+
+
 def validate_repository(root):
     for name in SKILLS:
         validate_skill(root / name)
@@ -137,6 +169,8 @@ def validate_repository(root):
     smoke_count = validate_cases(root / "evals/smoke/cases.json", root, root / "evals/smoke/rubric.json")
     for report in (root / "evals/smoke/results").rglob("results.json"):
         validate_transcripts(report)
+        validate_run_coverage(json.loads(report.read_text(encoding='utf-8')),
+                              json.loads((report.parent / 'coverage.json').read_text(encoding='utf-8')))
     for name in ("java-code-design-and-development", "prd-business-understanding"):
         subprocess.run([sys.executable, "-B", str(root / name / "scripts/validate_semantic_evals.py")], check=True)
     print(json.dumps({"status": "VALID", "skills": len(SKILLS), "review_cases": review_count,

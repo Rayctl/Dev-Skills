@@ -78,15 +78,15 @@
 
 `agents/openai.yaml` 允许隐式调用。需要稳定加载时，可在自己的 `AGENTS.md` 明确要求：在规划、分析、修改或审查具体 Java 后端代码时读取本 Skill，并按触发条件读取引用。通用 Java 问答和无关文档任务不触发。
 
-从仓库根目录安装，或用当前文件更新本机同名副本：
+在克隆后的仓库根目录安装到新目录：
 
 ```powershell
 git clone https://github.com/Rayctl/Dev-Skills.git
 cd Dev-Skills
-Copy-Item -Recurse -Force ".\java-code-design-and-development" "$env:USERPROFILE\.codex\skills"
+py -3 scripts/install_skill.py --skill java-code-design-and-development --destination "$env:USERPROFILE/.codex/skills/java-code-design-and-development"
 ```
 
-安装入口是 `~/.codex/skills/java-code-design-and-development/SKILL.md`。Git Bash 可在仓库根目录使用 `cp -R ./java-code-design-and-development "$HOME/.codex/skills/"`。
+安装入口是 `~/.codex/skills/java-code-design-and-development/SKILL.md`。Git Bash 可在仓库根目录使用 `python3 scripts/install_skill.py --skill java-code-design-and-development --destination "$HOME/.codex/skills/java-code-design-and-development"`。
 
 ## 本地项目提示
 
@@ -120,7 +120,7 @@ py -3 ".\java-code-design-and-development\scripts\check_java_backend_style.py" -
 
 ## 详细规则在哪里
 
-以下文件是细则的权威位置，README 负责解释能力和导航：
+以下文件是细则的权威位置，README 负责解释能力和导航。先查看章节标题，读取与当前判断相关的完整章节及例外；不因修改一个方法就默认读取整份方法设计文件，也不规定复杂任务最多只能读两份。已读章节在范围不变时复用。三个较长引用提供 Section Lookup 目录，例子与详细约束按章节查阅：
 
 | 文件 | 负责内容 |
 | --- | --- |
@@ -147,9 +147,13 @@ py -3 ".\java-code-design-and-development\scripts\check_java_backend_style.py" -
 py -3 -m unittest discover -s ".\java-code-design-and-development\tests" -p "test_*.py"
 py -3 "$env:USERPROFILE\.codex\skills\.system\skill-creator\scripts\quick_validate.py" ".\java-code-design-and-development"
 py -3 ".\java-code-design-and-development\scripts\validate_semantic_evals.py"
+
+# 此项比对完整维护副本；精简运行安装应以同版本安装脚本生成的新目录作为 --source
 py -3 ".\java-code-design-and-development\scripts\verify_skill_installation.py" --source ".\java-code-design-and-development" --target "$env:USERPROFILE\.codex\skills\java-code-design-and-development"
 ```
 
 单元测试验证脚本行为；`quick_validate.py` 和语义场景 JSON 校验验证结构；安装比对验证文件清单及 SHA-256 一致。它们都不能代替独立模型行为评测。用 [语义场景](evals/semantic-cases.json) 和 [评测模板](evals/forward-evaluation-template.md) 记录实际决策、证据、加载引用和成本，具体方式见 [评测说明](evals/README.md)。
 
 后续新增规则先归入现有能力，说明解决的问题、允许的例外和验证方法。细则只在对应引用维护，重复规则合并；只有出现独立任务和不同权限边界时，再考虑拆出顶层 Skill。
+
+安装命令在克隆后的仓库根目录运行，只接受尚不存在的目标目录。运行安装排除测试和评测材料；维护这些材料时使用仓库副本。已有安装请先安装到临时目录，核对差异和个人修改后再替换。

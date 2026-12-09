@@ -71,7 +71,7 @@ update 的 UPDATED 表示快进及复查成功。DIRTY、FETCH_BLOCKED、UPDATE_
 
 ## 安装与全局规则
 
-将本目录同步到 ~/.codex/skills/git-safe-collaboration，排除 __pycache__；保留其他 Skill 和全局 Java 规则。用户级 AGENTS.md 的 Git 部分采用下列规则（先将 `<absolute-skill-directory>` 替换为本机安装目录的绝对路径，再复制；不要原样保留占位符）：
+在仓库根目录运行 `py -3 scripts/install_skill.py --skill git-safe-collaboration --destination "$env:USERPROFILE/.codex/skills/git-safe-collaboration"` 安装到新目录；已有安装先生成临时副本核对差异，保留其他 Skill 和全局 Java 规则。用户级 AGENTS.md 的 Git 部分采用下列规则（先将 `<absolute-skill-directory>` 替换为本机安装目录的绝对路径，再复制；不要原样保留占位符）：
 
 ```markdown
 ## Git 安全协作
@@ -97,3 +97,5 @@ py -3 "<skill-creator>/scripts/quick_validate.py" "./git-safe-collaboration"
 ```
 
 同时校验安装版、编译 Python 到临时目录、解析 YAML/场景 JSON、检查引用存在、执行 git diff --check 并比对受控文件哈希。真实 Git 回归覆盖预期分支/HEAD、只读不变、作者来源保留、同树异史合并冲突；[行为场景](evals/README.md) 单独评估模型选择，不能用格式校验或脚本单测冒充模型行为通过。
+
+安装命令在克隆后的仓库根目录运行，只接受尚不存在的目标目录。运行安装排除测试和评测材料；维护这些材料时使用仓库副本。已有安装请先安装到临时目录，核对差异和个人修改后再替换。

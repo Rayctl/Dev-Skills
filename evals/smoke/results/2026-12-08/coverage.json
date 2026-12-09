@@ -1,0 +1,19 @@
+{
+  "case_ids": [
+    "shared-export-policy",
+    "unrequested-default-and-missing-output",
+    "uncertain-effect-retry",
+    "failure-success-and-order",
+    "decision-data-authority",
+    "approved-policy-and-local-rename",
+    "comment-policy",
+    "related-value-source",
+    "helper-readability",
+    "local-rename-scope"
+  ],
+  "groups": [
+    "baseline",
+    "candidate",
+    "without-skill"
+  ]
+}

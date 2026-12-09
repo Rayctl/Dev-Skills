@@ -6,7 +6,7 @@
 
 | 当前要做的事 | 调用入口 | 负责什么 |
 | --- | --- | --- |
-| 理解 PRD、梳理业务、确认关键决定 | `$prd-business-understanding` | 区分需求、现状、方案和未决事项，解释改动与业务的关系 |
+| 理解 PRD、梳理业务、确认关键决定 | `$prd-business-understanding` | 定位原文依据，区分需求、现状、方案和未决事项，解释改动与业务的关系 |
 | 分析、规划、实现或审查具体 Java 代码 | `$java-code-design-and-development` | 检查依据、行为、可维护性、注释、排障和验证 |
 | 验收最终改动、检查兼容性或排查升级回归 | `$code-change-review` | 对照需求和修改前行为，检查实际差异与验证证据 |
 | 开始 Git 仓库开发，或进行提交、集成和推送 | `$git-safe-collaboration` | 确认开发目标与基线，保护已有修改和提交来源，核验操作目标 |
@@ -44,7 +44,7 @@ Java Skill 的阶段流程、例子与完整规则索引见 [使用说明](java-
 
 ## 环境与许可
 
-脚本支持 Python 3.10 及以上版本，需要 Git。Windows 示例使用 `py -3`；macOS/Linux 使用 `python3` 并将路径分隔符改为 `/`。维护测试额外安装 `python -m pip install -r requirements-dev.txt`。CI 配置覆盖 Python 3.10/3.14 和 Windows/Linux；本地实际验证版本及未执行环境另行记录，配置存在不表示 CI 已通过。
+脚本支持 Python 3.10 及以上版本，需要 Git。Windows 示例使用 `py -3`；macOS/Linux 使用 `python3` 并将路径分隔符改为 `/`。维护测试额外安装 `python -m pip install -r requirements-dev.txt`。CI 覆盖 Python 3.10/3.14 和 Windows/Linux。提交 `42bddd6` 的 [四组检查已通过](https://github.com/Rayctl/Dev-Skills/actions/runs/48027953678)；后续提交请查看 [最新 CI 状态](https://github.com/Rayctl/Dev-Skills/actions)，历史通过不代表当前未提交内容已经通过云端验证。
 
 主仓库由 Rayctl 维护，暂不接受外部贡献。允许下载、安装和使用，不授权重新分发或发布修改版；完整范围见 [使用许可](LICENSE)。这不是开放源代码许可证。使用者可以向 Agent 提供仓库地址，请其读取 README、选择需要的 Skill 并安装。
 
@@ -58,7 +58,7 @@ cd Dev-Skills
 按需选择 Skill，依照各自 README 安装到 `~/.codex/skills`。例如在 PowerShell 中安装 Java Skill：
 
 ```powershell
-Copy-Item -Recurse -Force ".\java-code-design-and-development" "$env:USERPROFILE\.codex\skills"
+py -3 scripts/install_skill.py --skill java-code-design-and-development --destination "$env:USERPROFILE\.codex\skills\java-code-design-and-development"
 ```
 
 显式调用示例：
@@ -69,6 +69,8 @@ Copy-Item -Recurse -Force ".\java-code-design-and-development" "$env:USERPROFILE
 使用 $code-change-review 验收本次改动，检查是否影响应当保留的旧行为
 使用 $git-safe-collaboration 核对这次推送的目标和提交
 ```
+
+安装脚本只写入不存在的新目录，保留运行资源、README 和许可；测试、评测及缓存不安装。维护链接指向上游说明，运行引用保持本地。已有安装不会被覆盖：更新时先安装到新的临时目录，对比版本及个人修改，再决定替换；不要直接删除旧安装。源码维护副本仍可包含完整测试目录。
 
 安装后请 Agent 核验：所选目录存在 `SKILL.md`；显式调用能读取该文件；相关脚本可以运行。Git Skill 保持显式调用模式，若希望编码前自动检查，需要按 [Git 安装说明](git-safe-collaboration/README.md#安装与全局规则) 配置用户级 `AGENTS.md`，再用一次只读检查确认接入，不要把“文件已复制”当作自动触发已生效。安装本身不授权更新业务仓库、修改全局规则或推送。
 
@@ -99,4 +101,6 @@ Java Skill 支持可选的 `.codex/project-guidance.md`，保存稳定的日志�
 
 ## 维护与对照评测
 
-运行 `python scripts/validate_repository.py` 检查结构、引用和仓库说明；完整测试入口见 `.github/workflows/validate.yml`。小规模固定案例、隔离运行方法与结果限制见 [对照评测](evals/smoke/README.md)。保留已有案例库，不用案例数量代替真实执行记录。
+先运行 `python -m pip install -r requirements-dev.txt`，再运行 `python scripts/validate_repository.py` 检查结构、引用、评测记录完整性和仓库说明；完整测试入口见 `.github/workflows/validate.yml`。小规模固定案例、隔离运行方法与结果限制见 [对照评测](evals/smoke/README.md)。保留已有案例库，不用案例数量代替真实执行记录。
+
+评测分别记录脚本回归、模型输出和未执行范围。实际开发增益仍在验证，不能由案例数量或 CI 通过推导。引用按完整相关章节加载，读取量应通过执行记录核对，不把所有文件的总字节数当作单次 Token。

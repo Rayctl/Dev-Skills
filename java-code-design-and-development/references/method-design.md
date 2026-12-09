@@ -2,6 +2,23 @@
 
 Read when the scoped code or proposed implementation involves private helpers, compact fields or constants, wrappers, diagnostic scaffolding, deferred execution, parameter design, nested types, or an abstraction-granularity question. An explicit analysis of an unchanged helper qualifies. Do not load it for annotations, imports, independent contract constants, or already clear framework methods without a relevant design concern. Apply editing instructions only when implementation is authorized.
 
+## Section Lookup
+
+Choose the sections needed for the current decision; read their full conditions and exceptions. Other sections remain available when the scope changes.
+
+- `Compare With The Code At Its Use Sites`
+- `When A Helper May Remain`
+- `Short Methods That Express A Useful Rule`
+- `Method Shape`
+- `Compare Synchronous Callbacks With Direct Calls`
+- `Read The Whole Normal Path`
+- `Initialization Entrances And Recursive Workers`
+- `Make Parameters Understandable At Calls`
+- `Choose Type Placement By Cohesion`
+- `Place Types With Their Responsibility`
+- `Scope And Severity`
+- `Sources And Local Choices`
+
 ## Compare With The Code At Its Use Sites
 
 For every in-scope private helper and every private field or constant extracted only to reuse a compact literal or expression, mentally replace its uses with the underlying body or value. Prefer the form that makes the current branch understandable with less navigation and exposes the evidence needed to verify behavior.

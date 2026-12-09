@@ -1,0 +1,13 @@
+{
+  "case_ids": [
+    "unrequested-default-and-missing-output",
+    "uncertain-effect-retry",
+    "failure-success-and-order",
+    "helper-readability"
+  ],
+  "groups": [
+    "baseline",
+    "candidate",
+    "without-skill"
+  ]
+}

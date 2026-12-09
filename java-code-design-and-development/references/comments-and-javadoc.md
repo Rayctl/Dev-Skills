@@ -2,6 +2,19 @@
 
 Read for Java class, method, JavaDoc, comment, guard-cluster, or non-trivial-body edits, and requested assessment of existing documentation or stage coverage. During planning, load it for proposed independent actions or hidden stage contracts that need documentation; identify those needs without reporting absent comments in unwritten code. Skip imports, annotations, constants, or generated and inherited declarations with no relevant semantics. Read-only modes assess coverage without adding comments.
 
+## Section Lookup
+
+Choose the sections needed for the current decision; read their full conditions and exceptions. Other sections remain available when the scope changes.
+
+- `Separate Current Meaning From Local Style`
+- `Separate Documentation Scopes`
+- `Top-Level Stage Comments`
+- `Write Clear, Natural Wording`
+- `Sources And Local Choices`
+- `Describe The Current Contract`
+- `Comment Maintenance`
+- `Formatting And Severity`
+
 ## Separate Current Meaning From Local Style
 
 Before updating comments for changed behavior, establish the accepted current rule from the requirement, final implementation, affected callers, tests, and configuration. Old comments are clues to investigate and constraints to recheck, not the outline into which new behavior must fit. If implementation and the accepted contract conflict, resolve that discrepancy rather than changing the comment to endorse either an obsolete promise or an unintended implementation.
