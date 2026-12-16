@@ -18,7 +18,7 @@ except ModuleNotFoundError as error:
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
     "java-code-design-and-development", "git-safe-collaboration",
-    "code-change-review", "prd-business-understanding",
+    "code-change-review", "prd-business-understanding", "release-preparation",
 )
 
 

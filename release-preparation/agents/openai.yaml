@@ -1,0 +1,6 @@
+interface:
+  display_name: "个人发布准备"
+  short_description: "按版本跨仓库整理个人 Apollo、数据库变更及发布前待办"
+  default_prompt: "使用 $release-preparation 核对我指定版本中需要发布的配置、DDL 和执行顺序。"
+policy:
+  allow_implicit_invocation: true

@@ -1,17 +1,16 @@
 # Dev-Skills
 
-面向 Java 后端开发的四个 Codex Skills，分别帮助理解业务需求、设计与实现代码、审查实际行为变化、安全协作 Git。可以按任务独立使用，也可以配合使用。
+面向 Java 后端开发的五个 Codex Skills，覆盖业务理解、设计与实现、变更审查、Git 协作和个人发布准备。可独立使用，也可以配合使用。
 
 ## 该用哪个 Skill
 
 | 当前要做的事 | 调用入口 | 负责什么 |
 | --- | --- | --- |
-| 理解 PRD、梳理业务、确认关键决定 | `$prd-business-understanding` | 定位原文依据，区分需求、现状、方案和未决事项，解释改动与业务的关系 |
-| 分析、规划、实现或审查具体 Java 代码 | `$java-code-design-and-development` | 检查依据、行为、可维护性、注释、排障和验证 |
-| 验收最终改动、检查兼容性或排查升级回归 | `$code-change-review` | 对照需求和修改前行为，检查实际差异与验证证据 |
-| 开始 Git 仓库开发，或进行提交、集成和推送 | `$git-safe-collaboration` | 确认开发目标与基线，保护已有修改和提交来源，核验操作目标 |
-
-详细说明：[PRD 业务理解与协作](prd-business-understanding/README.md) · [Java 代码设计与开发](java-code-design-and-development/README.md) · [代码变更审查](code-change-review/README.md) · [Git 安全协作](git-safe-collaboration/README.md)
+| 理解 PRD、梳理业务、确认关键决定 | [`$prd-business-understanding`](prd-business-understanding/README.md) | 定位原文依据，区分需求、现状、方案和未决事项，解释改动与业务的关系 |
+| 分析、规划、实现或审查具体 Java 代码 | [`$java-code-design-and-development`](java-code-design-and-development/README.md) | 检查依据、行为、可维护性、注释、排障和验证 |
+| 验收最终改动、检查兼容性或排查升级回归 | [`$code-change-review`](code-change-review/README.md) | 对照需求和修改前行为，检查实际差异与验证证据 |
+| 开始 Git 仓库开发，或进行提交、集成和推送 | [`$git-safe-collaboration`](git-safe-collaboration/README.md) | 确认开发目标与基线，保护已有修改和提交来源，核验操作目标 |
+| 开发时记录发布依赖、上线前按版本跨仓库核对 | [`$release-preparation`](release-preparation/README.md) | 将个人改动整理成可勾选的发布清单，先列可复制的 Apollo 配置和增量 SQL，再列依赖提醒 |
 
 ## Java Skill 的六类能力
 
@@ -36,9 +35,10 @@ Java Skill 的阶段流程、例子与完整规则索引见 [使用说明](java-
 2. **进入 Git 仓库的实质代码规划或修改前**，由 Git Skill 确认开发目标与基线，再应用语言规则。普通解释和固定提交的只读分析使用相应边界，不机械启动开发检查。
 3. **Java 规划与实现中**，核对需求要求改变什么、代码实际改变什么、依据是否足够、验证能否发现错误假设。复杂流程按阶段检查，简单任务保持局部。分析和审查默认只读，不自动变成重构。
 4. **交付前**对行为敏感的改动，用代码变更审查 Skill 或项目等价流程从需求查遗漏、从代码查额外变化；独立核对依据和相关反例，不能因测试通过就接受实现者的业务假设。保留已批准变化及必要的兼容检查，简单修改保持局部。正式审批、提交和发布继续遵循项目流程。
-5. **收到运行反馈时**区分现象与已证实原因，限定修复范围，补充有价值的回归验证。
+5. **发布前**按版本号或指定分支核对个人发布清单。先确认本机仓库范围、Git 身份和输出目录。只整理事项，不发布配置、执行 SQL 或部署应用。
+6. **收到运行反馈时**区分现象与已证实原因，限定修复范围，补充有价值的回归验证。
 
-这些是协作关系，不要求所有任务走完五步。Git 的开发分支、比较目标、集成目标与推送目标分别核实；检查通过不自动授权提交、推送或历史改写，具体行为以 [Git Skill](git-safe-collaboration/SKILL.md) 为准。
+按任务选择需要的步骤。Git 的开发分支、比较目标、集成目标与推送目标分别核实。检查通过不自动授权提交、推送或历史改写，具体行为以 [Git Skill](git-safe-collaboration/SKILL.md) 为准。
 
 方案先核实现有能力缺口，再决定是否增加开关、订阅或包装。配置与数据改动用具体案例追到保存、回读及最终消费；需求交接保留本期范围、已批准预留和未接通环节。验证区分实际版本与环境、最终结果与中间产物、业务验收与诊断指标。Java 与 PRD Skill 保留各自规则，代码变更审查负责最终核对，详细规则按需读取。
 
@@ -68,6 +68,7 @@ py -3 scripts/install_skill.py --skill java-code-design-and-development --destin
 使用 $java-code-design-and-development 分析这个方法，先不要修改
 使用 $code-change-review 验收本次改动，检查是否影响应当保留的旧行为
 使用 $git-safe-collaboration 核对这次推送的目标和提交
+使用 $release-preparation 整理我在 1218 版本需要发布的配置和 DDL
 ```
 
 安装脚本只写入不存在的新目录，保留运行资源、README 和许可；测试、评测及缓存不安装。维护链接指向上游说明，运行引用保持本地。已有安装不会被覆盖：更新时先安装到新的临时目录，对比版本及个人修改，再决定替换；不要直接删除旧安装。源码维护副本仍可包含完整测试目录。
