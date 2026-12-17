@@ -105,4 +105,8 @@ def doctor(root, cfg, scopes, hooks_file=None, probe=None):
         state = "WRITE_OBSERVED"
     else:
         state = "UNVERIFIED"
-    return {"state": state, "checks": checks, "schedule": "UNCHECKED", "sync": "UNCHECKED"}
+    backup = "NOT_CONFIGURED"
+    if (root / "backup.json").exists():
+        backup = stages.get("backup", {}).get("last_code", "UNVERIFIED")
+    return {"state": state, "checks": checks, "schedule": "UNCHECKED", "sync": "UNCHECKED",
+            "backup_last_result": backup}

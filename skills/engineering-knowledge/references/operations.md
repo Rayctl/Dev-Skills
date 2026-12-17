@@ -6,10 +6,14 @@
 
 - `setup ROOT VAULT [--scope PROJECT ...] [--sessions SESSIONS] [--mode normal]` 初始化空 ROOT，必要时创建 VAULT/经验，建立索引并运行 doctor。有观察目录时同时输出本机 hook_config。仅需手动使用时省去 scope 和 sessions。已有 ROOT 不重复初始化。低层 `init` 要求 VAULT 已存在，不创建经验目录、不建立索引。
 - 使用支持硬链接的本地盘。ROOT 放在 Git 和 Obsidian 库外，四类目录互不嵌套。观察范围只匹配工作目录本身，可重复传 --scope 指定多个。SESSIONS 是明确授权的本机 Codex sessions 目录。启用前确认该目录下选定轮次的用户文字和最终回答可以进入独立整理会话，宿主可能保留工具输出。脚本不负责获取用户授权。
-- `hook-config ROOT` 生成当前解释器和脚本的 Stop 片段。用户已授权安装时，将生成的 Stop 条目追加到选定的 hooks.json，保留原有条目，避免重复，按宿主提示确认信任。脚本不会注册 Hook、日程或 Git 同步。核对 [Codex Hooks](https://developers.openai.com/codex/hooks/)。
+- `hook-config ROOT` 生成当前解释器和脚本的 Stop 片段。用户已授权安装时，将生成的 Stop 条目追加到选定的 hooks.json，保留原有条目，避免重复，按宿主提示确认信任。`hook-config` 不注册 Hook 或日程。独立备份见[私库设置](backup.md)。核对 [Codex Hooks](https://developers.openai.com/codex/hooks/)。
 - `doctor ROOT [--hooks-file FILE] [--probe SESSION TURN ...]` 在运行目录和经验目录创建并清理临时文件，验证硬链接。提供 hooks.json 才核对生成命令，MATCH 不保证宿主已信任。可选 probe 只验证明确指定的待办，既不输出正文也不产生读取凭据。实际调度、宿主信任、同步状态需另行核实。
 - `report ROOT` 中文报告，`status ROOT` 结构化统计。先核查最近 Hook、精确读取、沉淀、索引的结果和未处理数量。查看实际笔记与检索结果后再判断效果。SKIPPED、PRIVACY 和零积压都不能证明自动提取成功。
 - `search ROOT "查询内容"` 返回最多 3 条。检查 failed 数量，索引异常先排查。可按同义词再次检索。需要依据时仅打开匹配的授权普通笔记，不跟随链接到其他目录。复盘首轮不要泄露标题或结论。`index ROOT` 强制重建缓存。
+
+## 已有库开启观察
+
+先暂停可能在运行的整理任务，确认获准项目和本机 sessions 的规范绝对路径。备份 ROOT/config.json 后，在原有 JSON 内把该项目路径追加到 scopes 数组，设置 sessions 字符串，保留其他属性。Windows 路径在 JSON 中使用双反斜杠或正斜杠。不要重复 setup。项目、运行目录、笔记库、备份副本和会话目录不能互相嵌套。先 doctor 核对 scopes 和 sessions 为 OK，再生成 Stop 配置、信任和测试。取消授权时先停任务并核查未处理轮次，再从 scopes 移除该路径。没有任何观察目录时一并移除 sessions。
 
 ## 独立整理任务
 

@@ -12,7 +12,7 @@ import knowledge
 import source
 import telemetry
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0-rc.2"
 
 
 class SetupError(ValueError):
@@ -132,7 +132,8 @@ def report(status):
     if health.get("review_due"):
         print("观察期已满。建议核对漏记、重试、待处理积压与样本质量，再决定是否切换 silent。")
     for name, label in (("hook","观察"), ("source","精确读取"), ("capture","沉淀"), ("index","索引"),
-                        ("search","检索"), ("maintenance","维护"), ("sync","同步回报")):
+                        ("search","检索"), ("maintenance","维护"), ("sync","外部同步回报"),
+                        ("backup","私库备份核验")):
         item = health.get("stages", {}).get(name, {})
         if not item:
             print(f"{label}  暂无记录")

@@ -17,7 +17,7 @@ LOG_DEFAULTS = {
     "max_total_bytes": 50 * 1024 * 1024,
     "observation_days": 30,
 }
-STAGES = {"hook", "source", "capture", "sync", "search", "index", "maintenance"}
+STAGES = {"hook", "source", "capture", "sync", "backup", "search", "index", "maintenance"}
 SKIPS = {"SKIPPED", "STALE", "PRIVACY"}
 ERRORS = {"INVALID", "IO_ERROR", "BUSY", "NO_SOURCE", "RETRY", "FAILED", "BLOCKED"}
 COUNTERS = {"added", "updated", "skipped", "duplicates", "private", "failed", "sessions",
