@@ -21,4 +21,6 @@ jobs:
       - run: python -B -m unittest discover -s skills/git-safe-collaboration/tests
       - run: python -B -m unittest discover -s skills/release-preparation/tests
       - run: python -B -m unittest discover -s skills/prd-business-understanding/tests
+      - run: python -B -X utf8 -Werror -m unittest discover -s skills/engineering-knowledge/tests
+      - run: python -B -X utf8 skills/engineering-knowledge/evals/workflow.py
       - run: python -B -m unittest discover -s tools/tests
