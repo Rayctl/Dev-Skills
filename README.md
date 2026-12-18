@@ -1,6 +1,6 @@
 # Dev-Skills
 
-面向 Java 后端开发的六个 Codex Skills，覆盖业务理解、设计与实现、变更审查、Git 协作、个人发布准备和工程经验复盘。可独立使用，也可以配合使用。
+面向 Java 后端开发的五个 Codex Skills，覆盖业务理解、设计与实现、变更审查、Git 协作和个人发布准备。可独立使用，也可以配合使用。
 
 ## 目录导航
 
@@ -22,7 +22,6 @@
 | 验收最终改动、检查兼容性或排查升级回归 | [`$code-change-review`](skills/code-change-review/README.md) | 对照需求和修改前行为，检查实际差异与验证证据 |
 | 开始 Git 仓库开发，或进行提交、集成和推送 | [`$git-safe-collaboration`](skills/git-safe-collaboration/README.md) | 确认开发目标与基线，保护已有修改和提交来源，核验操作目标 |
 | 开发时记录发布依赖、上线前按版本跨仓库核对 | [`$release-preparation`](skills/release-preparation/README.md) | 将个人改动整理成可勾选的发布清单，先列可复制的 Apollo 配置和增量 SQL，再列依赖提醒 |
-| 沉淀工程经验、查找相似判断或练习复盘 | [`$engineering-knowledge`](skills/engineering-knowledge/README.md) | 从指定材料提取可迁移的判断。可分别开启自动整理和[定时备份至 GitHub 私库](skills/engineering-knowledge/README.md#定时备份)，当前为 1.0.0-rc.2 试运行候选版 |
 
 ## Java Skill 的六类能力
 
@@ -81,7 +80,6 @@ py -3 tools/install_skill.py --skill java-code-design-and-development --destinat
 使用 $code-change-review 验收本次改动，检查是否影响应当保留的旧行为
 使用 $git-safe-collaboration 核对这次推送的目标和提交
 使用 $release-preparation 整理我在 1218 版本需要发布的配置和 DDL
-使用 $engineering-knowledge 从指定的笔记库里查找与本次排障相关的经验，说明适用条件和反例
 ```
 
 安装脚本只写入不存在的新目录，保留运行资源、README 和许可；测试、评测及缓存不安装。维护链接指向上游说明，运行引用保持本地。已有安装不会被覆盖：更新时先安装到新的临时目录，对比版本及个人修改，再决定替换；不要直接删除旧安装。源码维护副本仍可包含完整测试目录。

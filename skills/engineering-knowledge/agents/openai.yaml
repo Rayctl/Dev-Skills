@@ -1,6 +1,0 @@
-interface:
-  display_name: "个人工程观察者"
-  short_description: "提取可迁移经验，按需检索历史判断，用新场景练习复盘"
-  default_prompt: "使用 $engineering-knowledge 从获准材料中提取一条可迁移的经验。"
-policy:
-  allow_implicit_invocation: true
